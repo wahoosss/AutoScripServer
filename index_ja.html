@@ -17,7 +17,8 @@
     - whenever a new data processor (ad / analytics / consent-management SDK) is integrated, add its name, data scope and
       official privacy link here (and in every copy) BEFORE deploying;
     - verified SDK links (do not fabricate): https://policies.google.com/privacy,
-      https://policies.google.com/technologies/ads, https://firebase.google.com/support/privacy
+      https://policies.google.com/technologies/ads, https://firebase.google.com/support/privacy,
+      https://posthog.com/privacy (WebFetch-checked Nov 2026, not 404)
       (https://firebase.google.com/policies is 404, do not use);
     - style: use <strong> only for genuine key promises; privacy section order is fixed as
       "0 at-a-glance → 1 consent → 2 collection → 3 accessibility → 4 third-party SDKs → 5 storage/sharing →
@@ -101,7 +102,7 @@
 
 <!-- ============================ 第1部：プライバシーポリシー ============================ -->
 <h2 class="doc-title" id="privacy">プライバシーポリシー</h2>
-<p class="meta">施行日：2026 年 9 月｜対象製品：Auto Touch</p>
+<p class="meta">施行日：2026 年 11 月｜対象製品：Auto Touch</p>
 
 <p>本アプリは、お客様のスマートフォン上で、お客様自身が作成した画面自動化スクリプトを実行するツールです。「無料＋広告」で運営しているため、
 広告の読み込みのために通信し、同意後に必要な実行統計とクラッシュ情報を送信します。Google Play 経由で配信されており、プライバシー面のコンプライアンスは
@@ -120,7 +121,7 @@ Google Play の方針と EU 一般データ保護規則（GDPR）に準拠しま
 <h2>一、同意の取得方法</h2>
 <p>初回起動時、本アプリはオンボーディングの最終画面で本方針を表示し、デフォルトでチェックされた確認ボックスを提示します。同意は<strong>お客様が自ら「はじめる」を押すという行為</strong>によって判定され、初期状態では判定されません：</p>
 <ul>
-  <li><strong>チェックしたまま「はじめる」を押す＝同意</strong>：パーソナライズ広告と Google Firebase アナリティクスを有効にします；</li>
+  <li><strong>チェックしたまま「はじめる」を押す＝同意</strong>：パーソナライズ広告と統計分析（Google Firebase と PostHog）を有効にします；</li>
   <li><strong>チェックを外して「はじめる」を押す＝拒否</strong>：統計は有効にならず、ご利用データやクラッシュデータは収集しません。無料運営のため広告は表示され続けますが、非パーソナライズ広告のみになります；</li>
   <li>同意・拒否のいずれでも、スクリプトの記録や実行には影響せず、本アプリの端末内機能はすべてそのまま使えます。</li>
 </ul>
@@ -145,12 +146,12 @@ Google Play の方針と EU 一般データ保護規則（GDPR）に準拠しま
 <p>同意時は Google が上記をパーソナライズターゲティングに使用でき、拒否時は広告は非パーソナライズで配信されます（「一」を参照）。広告内容由ってお客様のスクリプト内容や座標を読み取ることはありません。</p>
 
 <h3>2.3 統計とクラッシュ解析に使用する情報（同意後のみ収集）</h3>
-<p>「一」に従って同意を選択した後（EEA／英国のお客様は UMP で統計に同意した後）のみ、本アプリは Google Firebase アナリティクスを有効にし、次を収集します：</p>
+<p>「一」に従って同意を選択した後（EEA／英国のお客様は UMP で統計に同意した後）のみ、本アプリは統計分析を有効にし、次を収集します：</p>
 <ul>
-  <li>利用情報：機能のタップ回数、スクリプト実行の成否結果コードなどのイベント；</li>
-  <li>診断情報：安定性調査のためのクラッシュスタックと発生箇所。</li>
+  <li>利用情報：機能のタップ、ページ閲覧、起動とフォアグラウンド時間、スクリプト実行の成否結果コードなどのイベント。これらの利用イベントは Google Firebase Analytics と PostHog の両方がそれぞれ 1 件ずつ受け取ります；</li>
+  <li>診断情報：安定性調査のためのクラッシュスタックと発生箇所。クラッシュは Google Firebase Analytics 経由のみで報告され、PostHog はクラッシュの自動収集を有効にしていません。</li>
 </ul>
-<p>拒否時は、Firebase は初期化されず、上記の利用データ・クラッシュデータは一バイトたりともお客様の端末の外に出ません。</p>
+<p>収集する利用情報は「どのボタンを押したか、今回の実行が成功したか」のような行動の値のみで、スクリプト名・入力待ちの文字・収集した画面内容やスクリーンショット・実行レポート・座標は一切含みません。統計は端末とアプリバージョンを区別するためランダム生成の匿名識別子（端末内に保存、イベントの重複排除用で IMEI／Android ID ではない）を使い、本アプリにアカウント機能はなく、いかなる実際の身元情報も紐付けません。拒否時は、Firebase も PostHog も初期化されず、上記の利用データ・クラッシュデータは一バイトたりともお客様の端末の外に出ません。</p>
 
 <h2>三、アクセシビリティ権限：必要な理由と、行わないこと</h2>
 <p>本アプリは自動タップとスワイプを実現するためにシステム「アクセシビリティサービス」権限を必要とします——これはこの種の自動化ツールがクリックを実現する一般的な方法です。本権限について、ご理解いただきたい点：</p>
@@ -167,16 +168,17 @@ Google Play の方針と EU 一般データ保護規則（GDPR）に準拠しま
 <ul>
   <li><strong>Google AdMob（Google Mobile Ads SDK）</strong>：広告を配信し、端末・ネットワーク情報と広告識別子（GAID）を扱い、配信・重複排除・アトリビューション・不正対策に使用します。同意時はパーソナライズ、拒否時は非パーソナライズで配信し、広告識別子はシステム設定でリセットまたは無効化できます。詳細：<a href="https://policies.google.com/technologies/ads">policies.google.com/technologies/ads</a> および <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>；</li>
   <li><strong>Google Firebase Analytics</strong>：同意後のみ有効になり、利用・クラッシュイベントと一部の端末情報を収集し、機能の利用率統計と安定性調査に使用します。拒否時は初期化も送信もしません。詳細：<a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a>；</li>
+  <li><strong>PostHog（PostHog Android SDK）</strong>：同意後のみ有効になる製品分析バックエンドで、機能の利用イベント（起動、ページ閲覧、ボタンタップ、スクリプト実行の結果コードなどの値）、アプリと端末の基本情報（OS、機種、画面パラメータ、言語と地域、通信種別）、アプリ識別子とバージョン、およびランダム生成の匿名識別子を収集します。スクリプト名・座標・入力文字・収集内容・スクリーンショットは含みせず、クラッシュはこれを介して報告しません。報告は HTTPS 経由で <strong>PostHog の米国クラウド（https://us.i.posthog.com）</strong>へ送信され、そのサーバーはリクエストの IP アドレスを一時的に用いて粗い地域（国／都道府県／市）を導出後、直ちに破棄しお客様の IP を保持しません（本プロジェクトは PostHog コンソールで「Discard client IP」を有効にしています）。本アプリは PostHog のセッションリプレイと画面録画を有効にしていません。拒否時は初期化も送信もしません。詳細：<a href="https://posthog.com/privacy">posthog.com/privacy</a>；</li>
   <li><strong>Google User Messaging Platform（UMP）</strong>：EEA／英国のお客様に法令準拠の同意画面を表示し、お客様のご選択を記録して AdMob と Firebase が読み取れるように引き渡します。端末・アプリの基本情報とおおまかな地域を扱います。詳細：<a href="https://policies.google.com/privacy">policies.google.com/privacy</a>；</li>
   <li><strong>Google Play サービス（Google Play Services）</strong>：広告識別子（GAID）などの基盤的なプラットフォーム機能を提供し、本アプリはこれを介して広告識別子を読み取ります。詳細：<a href="https://policies.google.com/privacy">policies.google.com/privacy</a>。</li>
 </ul>
 
 <h2>五、情報の保存・共有・保護</h2>
 <ul>
-  <li>保存場所と期間：端末内データは本アプリのプライベートディレクトリに保存。通信で送信する広告・統計データは Google がその方針に従って処理し、本アプリのサーバー送信データの最大保存期間は 12 か月で、満了後は削除または匿名化します；</li>
+  <li>保存場所と期間：端末内データは本アプリのプライベートディレクトリに保存。通信で送信する広告・統計データは Google および PostHog が各自の方針に従って処理し、本アプリのサーバー送信データの最大保存期間は 12 か月で、満了後は削除または匿名化します；</li>
   <li>送信の安全性：すべての通信は HTTPS を使用し、広告・統計のリクエストにお客様のスクリプト内容は含みません；</li>
   <li>共有の範囲：上記の第三者とは、広告・統計・障害対応に必要な範囲でのみ共有し、個人情報を売却しません。法律や主管当局の法的要請がある場合は法令に従って提供することがあり、許される範囲でご通知します；</li>
-  <li>越境移転：Google AdMob／Firebase／UMP はデータの国外移転（例：Google のグローバルサーバー）を伴う場合があります。本方針および各第三者の標準契約条項（SCC）などのコンプライアンス機構を移転の根拠とします。</li>
+  <li>越境移転：Google AdMob／Firebase／UMP および PostHog はデータの国外移転（例：Google のグローバルサーバー、PostHog の米国クラウドサーバー）を伴う場合があります。本方針および各第三者の標準契約条項（SCC）などのコンプライアンス機構を移転の根拠とします。</li>
 </ul>
 
 <h2>六、お客様による管理と権利</h2>
@@ -184,7 +186,7 @@ Google Play の方針と EU 一般データ保護規則（GDPR）に準拠しま
 <ul>
   <li>同意の選択：初回オンボーディングの最終画面のチェックボックスで。EEA／英国のお客様は Google の同意画面（UMP）で選択し、いつでも変更できます；</li>
   <li>パーソナライズ広告の停止：システム設定で端末の広告識別子（GAID）をリセットまたは無効化——広告は引き続き表示されますが、興味に基づくターゲティングは行われません；</li>
-  <li>統計の停止：同意を拒否するか、アプリデータを消去後に再度「同意しない」を選択すると、Firebase アナリティクスを無効化できます；</li>
+  <li>統計の停止：同意を拒否するか、アプリデータを消去後に再度「同意しない」を選択すると、Firebase と PostHog の統計を無効化できます；</li>
   <li>通信の禁止：システムの「アプリ管理」で本アプリの通信を禁止すると、広告は読み込めず実行データも送信されませんが、端末内のスクリプトと実行は影響を受けません；</li>
   <li>端末内データの削除：アプリ内で個別スクリプトを削除、または「設定 → アプリ → ストレージ → データ削除」で一括消去。アンインストールでも削除されます。</li>
 </ul>
@@ -202,7 +204,7 @@ Google Play の方針と EU 一般データ保護規則（GDPR）に準拠しま
 
 <!-- ============================ 第2部：利用規約 ============================ -->
 <h2 class="doc-title" id="terms">利用規約</h2>
-<p class="meta">施行日：2026 年 9 月｜対象製品：Auto Touch</p>
+<p class="meta">施行日：2026 年 11 月｜対象製品：Auto Touch</p>
 
 <p>初回起動のオンボーディング画面で「はじめる」を押すと、お客様が本規約を読み同意したことになります。いつでも利用を停止し本アプリをアンインストールできます。本アプリは端末内の画面自動化機能を提供するツールで、
 「無料＋広告」で運営され、これらの機能を完全に提供するには通信が必要です。</p>

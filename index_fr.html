@@ -17,7 +17,8 @@
     - whenever a new data processor (ad / analytics / consent-management SDK) is integrated, add its name, data scope and
       official privacy link here (and in every copy) BEFORE deploying;
     - verified SDK links (do not fabricate): https://policies.google.com/privacy,
-      https://policies.google.com/technologies/ads, https://firebase.google.com/support/privacy
+      https://policies.google.com/technologies/ads, https://firebase.google.com/support/privacy,
+      https://posthog.com/privacy (WebFetch-checked Nov 2026, not 404)
       (https://firebase.google.com/policies is 404, do not use);
     - style: use <strong> only for genuine key promises; privacy section order is fixed as
       "0 at-a-glance → 1 consent → 2 collection → 3 accessibility → 4 third-party SDKs → 5 storage/sharing →
@@ -101,7 +102,7 @@
 
 <!-- ============================ Partie 1 : Politique de confidentialité ============================ -->
 <h2 class="doc-title" id="privacy">Politique de confidentialité</h2>
-<p class="meta">Date d'entrée en vigueur : septembre 2026 | Produit : Auto Touch</p>
+<p class="meta">Date d'entrée en vigueur : novembre 2026 | Produit : Auto Touch</p>
 
 <p>L'Application est un outil qui lit, sur votre téléphone, les scripts d'automatisation d'écran que vous créez vous-même. Elle fonctionne sur le modèle « gratuite + publicité »,
 se connecte donc au réseau pour charger des publicités et, après votre consentement, transmet les statistiques d'exécution et les informations de plantage nécessaires. Elle est distribuée
@@ -120,7 +121,7 @@ via Google Play, et sa conformité en matière de confidentialité suit les poli
 <h2>1. Comment nous recueillons votre consentement</h2>
 <p>Lors du premier lancement, l'Application affiche ce document sur le dernier écran du parcours d'accueil, avec une case à cocher pré-cochée. Votre consentement repose<strong>sur l'acte de appuyer vous-même sur « Commencer »</strong>, et non sur un état par défaut :</p>
 <ul>
-  <li><strong>Laisser coché et appuyer sur « Commencer » = accepter</strong> : les publicités personnalisées et Google Firebase Analytics sont activés ;</li>
+  <li><strong>Laisser coché et appuyer sur « Commencer » = accepter</strong> : les publicités personnalisées et la mesure d'audience (Google Firebase et PostHog) sont activées ;</li>
   <li><strong>Décocher puis appuyer sur « Commencer » = refuser</strong> : la mesure d'audience reste désactivée et vos données d'utilisation et de plantage ne sont pas collectées ; pour maintenir l'Application gratuite, les publicités continuent de s'afficher, mais seulement non personnalisées ;</li>
   <li>Accepter ou refuser n'affecte ni l'enregistrement ni l'exécution des scripts — toutes les fonctions locales de l'Application restent pleinement utilisables.</li>
 </ul>
@@ -145,12 +146,12 @@ Ils ne sont pas téléversés et ne servent pas au ciblage publicitaire. Désins
 <p>Quand vous acceptez, Google peut utiliser les informations ci-dessus pour le ciblage personnalisé ; quand vous refusez, les publicités sont diffusées de manière non personnalisée (voir la section 1). Le contenu des publicités ne lit pas le contenu ni les coordonnées de vos scripts.</p>
 
 <h3>2.3 Informations utilisées pour la mesure d'audience et le diagnostic de plantage (collectées uniquement après votre consentement)</h3>
-<p>Seulement après que vous avez fait un choix de consentement tel que décrit à la section 1 (pour les utilisateurs EEA/RU, accepter la mesure d'audience dans l'interface UMP), l'Application active Google Firebase Analytics, qui collecte alors :</p>
+<p>Seulement après que vous avez fait un choix de consentement tel que décrit à la section 1 (pour les utilisateurs EEA/RU, accepter la mesure d'audience dans l'interface UMP), l'Application active la mesure d'audience (Google Firebase Analytics et PostHog), qui collecte alors :</p>
 <ul>
-  <li>Informations d'utilisation : événements tels que le nombre de taps sur les fonctions et les codes de résultat succès/échec des exécutions de script ;</li>
-  <li>Informations de diagnostic : piles d'appels de plantage et lieu de survenue, pour l'analyse de stabilité.</li>
+  <li>Informations d'utilisation : événements tels que le nombre de taps sur les fonctions, les pages consultées, les lancements et la durée au premier plan, et les codes de résultat succès/échec des exécutions de script ; ces événements d'utilisation sont reçus par Google Firebase Analytics et par PostHog, une copie chacun ;</li>
+  <li>Informations de diagnostic : piles d'appels de plantage et lieu de survenue, pour l'analyse de stabilité ; les plantages ne sont rapportés que via Google Firebase Analytics — PostHog n'a pas la capture automatique des plantages activée.</li>
 </ul>
-<p>Si vous refusez, Firebase n'est jamais initialisé, et aucune des données d'utilisation et de plantage ci-dessus ne quitte votre appareil — pas même un octet.</p>
+<p>Les informations d'utilisation téléversées ne contiennent que des valeurs comportementales du type « quel bouton a été pressé, si cette exécution a réussi » ; elles n'incluent jamais de noms de script, de textes préparés pour la saisie, de contenu d'écran ou de captures d'écran collectés, d'aucun champ d'un rapport d'exécution, ni de coordonnées. La mesure d'audience utilise un identifiant anonyme généré aléatoirement pour distinguer les appareils et les versions de l'application (stocké sur votre appareil, servant à la déduplication des événements, ce n'est pas un IMEI / Android ID) ; l'Application n'a aucun système de compte et n'y associe jamais la moindre identité réelle. Si vous refusez, ni Firebase ni PostHog ne sont initialisés, et aucune des données d'utilisation et de plantage ci-dessus ne quitte votre appareil — pas même un octet.</p>
 
 <h2>3. L'autorisation d'accessibilité : pourquoi elle est nécessaire et ce qu'elle ne fait pas</h2>
 <p>L'Application a besoin de l'autorisation « Service d'accessibilité » du système pour effectuer des taps et des glissements automatiques — la manière habituelle dont les outils d'automatisation de ce type implémentent les clics. À propos de cette autorisation, veuillez noter :</p>
@@ -167,16 +168,17 @@ Ils ne sont pas téléversés et ne servent pas au ciblage publicitaire. Désins
 <ul>
   <li><strong>Google AdMob (Google Mobile Ads SDK)</strong> : diffuse des publicités ; traite les informations sur l'appareil et le réseau ainsi que l'identifiant publicitaire (GAID) pour la diffusion, la déduplication, l'attribution et la lutte contre la fraude ; personnalisées quand vous acceptez, non personnalisées quand vous refusez, et vous pouvez réinitialiser ou désactiver l'identifiant publicitaire dans les paramètres système. Voir <a href="https://policies.google.com/technologies/ads">policies.google.com/technologies/ads</a> et <a href="https://policies.google.com/privacy">policies.google.com/privacy</a> ;</li>
   <li><strong>Google Firebase Analytics</strong> : activé uniquement après votre consentement ; collecte des événements d'utilisation et de plantage ainsi qu'une partie des informations sur l'appareil, pour les statistiques d'utilisabilité et l'analyse de stabilité ; pas initialisé ni téléversant si vous refusez. Voir <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a> ;</li>
+  <li><strong>PostHog (PostHog Android SDK)</strong> : backend d'analyse produit activé uniquement après votre consentement ; collecte les événements d'utilisation des fonctions (lancements, pages vues, appuis sur les boutons, codes de résultat des exécutions de script et leurs valeurs), les informations de base sur l'application et l'appareil (OS, modèle d'appareil, paramètres d'écran, langue et région, type de réseau), l'identifiant et la version de l'application, ainsi qu'un identifiant anonyme généré aléatoirement ; jamais de noms de script, coordonnées, textes préparés pour la saisie, contenus collectés ou captures d'écran, et les plantages ne sont pas rapportés via lui ; l'envoi part via HTTPS vers le <strong>nuage PostHog États-Unis (https://us.i.posthog.com)</strong>, dont le serveur utilise temporairement l'adresse IP de la requête pour en déduire une région approximative (pays/province/ville) puis la jette immédiatement sans conserver votre IP (ce projet a activé « Discard client IP » dans la console PostHog) ; cette application n'a pas activé le session replay ni l'enregistrement d'écran de PostHog ; pas initialisé ni téléversant si vous refusez. Voir <a href="https://posthog.com/privacy">posthog.com/privacy</a> ;</li>
   <li><strong>Google User Messaging Platform (UMP)</strong> : affiche aux utilisateurs EEA/RU une interface de consentement conforme, enregistre et transmet vos choix de consentement afin qu'AdMob et Firebase les lisent ; traite les informations de base sur l'appareil et l'application ainsi que la région approximative. Voir <a href="https://policies.google.com/privacy">policies.google.com/privacy</a> ;</li>
   <li><strong>Google Play Services (services Google Play)</strong> : fournit des capacités de plateforme sous-jacentes telles que l'identifiant publicitaire (GAID), à partir desquelles l'Application lit l'identifiant publicitaire. Voir <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.</li>
 </ul>
 
 <h2>5. Stockage, partage et protection des informations</h2>
 <ul>
-  <li>Où et combien de temps : les données locales se trouvent dans le répertoire privé de l'Application ; les données publicitaires et de mesure d'audience transmises via le réseau sont traitées par Google selon ses politiques, et les données que l'Application envoie à son serveur sont conservées au maximum 12 mois, puis supprimées ou anonymisées ;</li>
+  <li>Où et combien de temps : les données locales se trouvent dans le répertoire privé de l'Application ; les données publicitaires et de mesure d'audience transmises via le réseau sont traitées par Google et PostHog selon leurs politiques respectives, et les données que l'Application envoie à son serveur sont conservées au maximum 12 mois, puis supprimées ou anonymisées ;</li>
   <li>Sécurité des transmissions : toutes les requêtes réseau utilisent HTTPS, et les requêtes publicitaires et de mesure d'audience ne transportent pas le contenu de vos scripts ;</li>
   <li>Périmètre de partage : nous ne partageons avec les tiers ci-dessus que ce qui est nécessaire pour fournir les publicités, la mesure d'audience et la résolution des problèmes, et nous ne vendons jamais vos informations personnelles ; lorsque la loi ou une autorité compétente l'exige, nous pouvons les fournir et vous en informerons dans la mesure permise ;</li>
-  <li>Transfert international : Google AdMob / Firebase / UMP peuvent impliquer un transfert de données à l'étranger (par exemple vers les serveurs mondiaux de Google) ; nous nous appuyons sur ce document et sur les clauses contractuelles types (CCT) des tiers concernés ainsi que d'autres mécanismes de conformité comme base du transfert.</li>
+  <li>Transfert international : Google AdMob / Firebase / UMP et PostHog peuvent impliquer un transfert de données à l'étranger (par exemple vers les serveurs mondiaux de Google ou le nuage PostHog aux États-Unis) ; nous nous appuyons sur ce document et sur les clauses contractuelles types (CCT) des tiers concernés ainsi que d'autres mécanismes de conformité comme base du transfert.</li>
 </ul>
 
 <h2>6. Vos contrôles et vos droits</h2>
@@ -184,7 +186,7 @@ Ils ne sont pas téléversés et ne servent pas au ciblage publicitaire. Désins
 <ul>
   <li>Choix de consentement : sur le dernier écran du parcours d'accueil, via la case à cocher ; les utilisateurs EEA/RU peuvent faire et modifier leur choix dans l'interface de consentement de Google (UMP) ;</li>
   <li>Désactiver les publicités personnalisées : réinitialisez ou désactivez l'identifiant publicitaire de l'appareil (GAID) dans les paramètres système — vous verrez toujours des publicités, seulement elles ne seront plus ciblées selon vos centres d'intérêt ;</li>
-  <li>Arrêter la mesure d'audience : refusez le consentement, ou effacez les données de l'application puis choisissez à nouveau « refuser », pour désactiver la mesure d'audience Firebase ;</li>
+  <li>Arrêter la mesure d'audience : refusez le consentement, ou effacez les données de l'application puis choisissez à nouveau « refuser », pour désactiver la mesure d'audience Firebase et PostHog ;</li>
   <li>Bloquer le réseau : interdisez l'accès réseau de l'Application dans la « Gestion des applications » du système — les publicités ne pourront plus se charger et les données d'exécution ne pourront plus être envoyées, mais vos scripts et leur exécution locale ne sont pas affectés ;</li>
   <li>Supprimer les données locales : supprimez des scripts individuels dans l'Application, ou utilisez « Paramètres → Applications → Stockage → Effacer les données » pour tout effacer d'un coup ; désinstaller l'Application les supprime également.</li>
 </ul>
@@ -202,7 +204,7 @@ ainsi que le droit d'introduire une réclamation auprès de l'autorité de contr
 
 <!-- ============================ Partie 2 : Conditions d'utilisation ============================ -->
 <h2 class="doc-title" id="terms">Conditions d'utilisation</h2>
-<p class="meta">Date d'entrée en vigueur : septembre 2026 | Produit : Auto Touch</p>
+<p class="meta">Date d'entrée en vigueur : novembre 2026 | Produit : Auto Touch</p>
 
 <p>En appuyant sur « Commencer » sur l'écran d'accueil du premier lancement, vous confirmez avoir lu et accepté les présentes Conditions ; vous pouvez cesser d'utiliser et désinstaller l'Application à tout moment. L'Application est un outil d'automatisation d'écran locale,
 fonctionnant sur le modèle « gratuite + publicité », et elle nécessite une connexion réseau pour fournir pleinement ces capacités.</p>

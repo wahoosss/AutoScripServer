@@ -17,7 +17,8 @@
     - whenever a new data processor (ad / analytics / consent-management SDK) is integrated, add its name, data scope and
       official privacy link here (and in every copy) BEFORE deploying;
     - verified SDK links (do not fabricate): https://policies.google.com/privacy,
-      https://policies.google.com/technologies/ads, https://firebase.google.com/support/privacy
+      https://policies.google.com/technologies/ads, https://firebase.google.com/support/privacy,
+      https://posthog.com/privacy (WebFetch-checked Nov 2026, not 404)
       (https://firebase.google.com/policies is 404, do not use);
     - style: use <strong> only for genuine key promises; privacy section order is fixed as
       "0 at-a-glance → 1 consent → 2 collection → 3 accessibility → 4 third-party SDKs → 5 storage/sharing →
@@ -101,7 +102,7 @@
 
 <!-- ============================ Parte 1: Política de Privacidade ============================ -->
 <h2 class="doc-title" id="privacy">Política de Privacidade</h2>
-<p class="meta">Data de entrada em vigor: setembro de 2026 | Produto: Auto Touch</p>
+<p class="meta">Data de entrada em vigor: novembro de 2026 | Produto: Auto Touch</p>
 
 <p>O App é uma ferramenta que reproduz, no seu próprio telefone, os scripts de automação de tela que você mesmo cria. Ele opera no modelo "gratuito + anúncios",
 por isso se conecta à rede para carregar anúncios e, após o seu consentimento, envia as estatísticas de execução e as informações de falha necessárias. É distribuído
@@ -120,7 +121,7 @@ pelo Google Play, e a sua conformidade de privacidade segue as políticas do Goo
 <h2>1. Como obtemos o seu consentimento</h2>
 <p>No primeiro início, o App exibe este documento na última tela da apresentação inicial, com uma caixa de confirmação já marcada. O seu consentimento é baseado<strong>no ato de você tocar ativamente em "Começar"</strong>, e não em qualquer estado padrão:</p>
 <ul>
-  <li><strong>Deixar marcado e tocar em "Começar" = consentir</strong>: anúncios personalizados e Google Firebase Analytics são ativados;</li>
+  <li><strong>Deixar marcado e tocar em "Começar" = consentir</strong>: anúncios personalizados e a análise (Google Firebase e PostHog) são ativados;</li>
   <li><strong>Desmarcar e tocar em "Começar" = recusar</strong>: a análise fica desativada e seus dados de uso e de falha não são coletados; para manter o App gratuito, os anúncios continuam aparecendo, mas apenas não personalizados;</li>
   <li>Consentir ou recusar não afeta gravar nem executar scripts — todos os recursos do App no dispositivo continuam plenamente utilizáveis.</li>
 </ul>
@@ -145,12 +146,12 @@ Não são enviados nem usados como base para segmentação de anúncios. A desin
 <p>Quando você consente, o Google pode usar os dados acima para segmentação personalizada; quando recusa, os anúncios são veiculados de forma não personalizada (ver seção 1). O conteúdo dos anúncios não lê o conteúdo nem as coordenadas dos seus scripts.</p>
 
 <h3>2.3 Informações usadas para análise e diagnóstico de falhas (coletadas somente após o seu consentimento)</h3>
-<p>Somente depois de você fazer a escolha de consentimento conforme a seção 1 (para usuários do EEA/UK, consentir a análise na interface UMP) é que o App ativa o Google Firebase Analytics, que então coleta:</p>
+<p>Somente depois de você fazer a escolha de consentimento conforme a seção 1 (para usuários do EEA/UK, consentir a análise na interface UMP) é que o App ativa a análise, que então coleta:</p>
 <ul>
-  <li>Informações de uso: eventos como contagem de toques em recursos e os códigos de resultado de sucesso/falha das execuções de script;</li>
-  <li>Informações de diagnóstico: pilhas de falha e onde ocorrem, para análise de estabilidade.</li>
+  <li>Informações de uso: eventos como toques em recursos, visualizações de tela, inicializações e duração em primeiro plano, e os códigos de resultado de sucesso/falha das execuções de script; esses eventos de uso são recebidos tanto pelo Google Firebase Analytics quanto pelo PostHog, uma cópia cada;</li>
+  <li>Informações de diagnóstico: pilhas de falha e onde ocorrem, para análise de estabilidade; as falhas são relatadas somente por meio do Google Firebase Analytics — o PostHog não ativa a captura automática de falhas.</li>
 </ul>
-<p>Se você recusar, o Firebase nunca é inicializado, e nenhum dado de uso nem de falha acima sai do seu dispositivo — nem um único byte.</p>
+<p>As informações de uso relatadas contêm apenas valores comportamentais do tipo "qual botão foi tocado, esta execução deu certo"; nunca incluem nomes de script, textos preparados para entrada, conteúdo de tela ou capturas de tela coletados, qualquer campo de um relatório de execução, nem coordenadas. A análise usa um identificador anônimo gerado aleatoriamente para distinguir dispositivos e versões do app (armazenado no seu dispositivo, usado para deduplicar eventos entre sessões, não é IMEI / Android ID); o App não tem sistema de contas e nunca vincula qualquer identidade real a ele. Se você recusar, nem o Firebase nem o PostHog são inicializados, e nenhum dado de uso nem de falha acima sai do seu dispositivo — nem um único byte.</p>
 
 <h2>3. A permissão de acessibilidade: por que é necessária e o que ela não faz</h2>
 <p>O App precisa da permissão de "Serviço de Acessibilidade" do sistema para realizar toques e deslizamentos automáticos — o modo comum como ferramentas de automação desse tipo implementam cliques. Sobre essa permissão, observe:</p>
@@ -167,16 +168,17 @@ Não são enviados nem usados como base para segmentação de anúncios. A desin
 <ul>
   <li><strong>Google AdMob (Google Mobile Ads SDK)</strong>: veicula anúncios; trata informações do dispositivo e da rede e o identificador de publicidade (GAID) para veiculação, deduplicação, atribuição e prevenção de fraudes; personalizado quando você consente, não personalizado quando recusa, e você pode redefinir ou desativar o identificador nas configurações do sistema. Ver <a href="https://policies.google.com/technologies/ads">policies.google.com/technologies/ads</a> e <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>;</li>
   <li><strong>Google Firebase Analytics</strong>: ativado somente após o seu consentimento; coleta eventos de uso e de falha e alguns dados do dispositivo, para estatísticas de usabilidade e análise de estabilidade; não é inicializado nem envia dados se você recusar. Ver <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a>;</li>
+  <li><strong>PostHog (PostHog Android SDK)</strong>: um backend de análise de produto ativado somente após o seu consentimento; coleta eventos de uso de recursos (inicializações, visualizações de tela, toques em botões, códigos de resultado das execuções de script e valores similares), informações básicas do app e do dispositivo (sistema operacional, modelo do dispositivo, parâmetros de tela, idioma e região, tipo de rede), o identificador e a versão do app, e um identificador anônimo gerado aleatoriamente; não inclui nomes de script, coordenadas, textos de entrada, conteúdo coletado nem capturas de tela, e as falhas não são relatadas por ele. Os relatórios vão por HTTPS para <strong>a nuvem dos EUA do PostHog (https://us.i.posthog.com)</strong>; o servidor usa temporariamente o endereço IP da requisição para derivar uma região aproximada (país/estado/cidade) e o descarta em seguida, sem reter o seu IP (este projeto ativou "Discard client IP" no console do PostHog). O App não ativa a reprodução de sessão nem a gravação de tela do PostHog; não é inicializado nem envia dados se você recusar. Ver <a href="https://posthog.com/privacy">posthog.com/privacy</a>;</li>
   <li><strong>Google User Messaging Platform (UMP)</strong>: exibe aos usuários do EEA/UK uma interface de consentimento em conformidade, registra e transmite as suas escolhas de consentimento para que o AdMob e o Firebase as leiam; trata dados básicos do dispositivo e do app e a região aproximada. Ver <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>;</li>
   <li><strong>Google Play Services (Serviços do Google Play)</strong>: fornece capacidades de plataforma subjacentes, como o identificador de publicidade (GAID), do qual o App lê o identificador. Ver <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.</li>
 </ul>
 
 <h2>5. Armazenamento, compartilhamento e proteção de informações</h2>
 <ul>
-  <li>Onde e por quanto tempo: os dados do dispositivo ficam no diretório privado do App; os dados de anúncios e de análise enviados pela rede são tratados pelo Google conforme suas políticas, e os dados que o App envia ao seu servidor são mantidos por no máximo 12 meses, sendo depois excluídos ou anonimizados;</li>
+  <li>Onde e por quanto tempo: os dados do dispositivo ficam no diretório privado do App; os dados de anúncios e de análise enviados pela rede são tratados pelo Google e pelo PostHog conforme suas respectivas políticas, e os dados que o App envia ao seu servidor são mantidos por no máximo 12 meses, sendo depois excluídos ou anonimizados;</li>
   <li>Segurança na transmissão: todas as requisições de rede usam HTTPS, e as requisições de anúncios e de análise não transportam o conteúdo dos seus scripts;</li>
   <li>Escopo do compartilhamento: compartilhamos com os terceiros acima apenas o necessário para fornecer anúncios, análise e solução de problemas, e nunca vendemos suas informações pessoais; quando exigido por lei ou por autoridade competente, podemos fornecê-las e o notificaremos dentro do permitido;</li>
-  <li>Transferência internacional: Google AdMob / Firebase / UMP podem envolver transferência de dados para o exterior (por exemplo, para os servidores globais do Google); baseamo-nos neste documento e nas Cláusulas Contratuais Padrão (SCC) dos respectivos terceiros e em outros mecanismos de conformidade como fundamento da transferência.</li>
+  <li>Transferência internacional: Google AdMob / Firebase / UMP e o PostHog podem envolver transferência de dados para o exterior (por exemplo, para os servidores globais do Google ou para os servidores da nuvem dos EUA do PostHog); baseamo-nos neste documento e nas Cláusulas Contratuais Padrão (SCC) dos respectivos terceiros e em outros mecanismos de conformidade como fundamento da transferência.</li>
 </ul>
 
 <h2>6. Seus controles e direitos</h2>
@@ -184,7 +186,7 @@ Não são enviados nem usados como base para segmentação de anúncios. A desin
 <ul>
   <li>Escolha de consentimento: na última tela da apresentação inicial, pela caixa de seleção; usuários do EEA/UK podem fazer e alterar a escolha na interface de consentimento do Google (UMP);</li>
   <li>Desativar anúncios personalizados: redefina ou desative o identificador de publicidade do dispositivo (GAID) nas configurações do sistema — você continuará vendo anúncios, apenas não mais segmentados por interesses;</li>
-  <li>Interromper a análise: recuse o consentimento, ou limpe os dados do app e escolha "recusar" novamente, para desativar a análise do Firebase;</li>
+  <li>Interromper a análise: recuse o consentimento, ou limpe os dados do app e escolha "recusar" novamente, para desativar a análise (Firebase e PostHog);</li>
   <li>Bloquear a rede: proíba o acesso de rede do App no "Gerenciamento de apps" do sistema — os anúncios não conseguirão carregar e os dados de execução não serão enviados, mas seus scripts e a execução no dispositivo não são afetados;</li>
   <li>Excluir dados do dispositivo: exclua scripts individuais dentro do App, ou use "Configurações → Apps → Armazenamento → Limpar dados" para apagar tudo de uma vez; a desinstalação do App também os exclui.</li>
 </ul>
@@ -202,7 +204,7 @@ bem como o direito de apresentar reclamação à autoridade de proteção de dad
 
 <!-- ============================ Parte 2: Termos de Uso ============================ -->
 <h2 class="doc-title" id="terms">Termos de Uso</h2>
-<p class="meta">Data de entrada em vigor: setembro de 2026 | Produto: Auto Touch</p>
+<p class="meta">Data de entrada em vigor: novembro de 2026 | Produto: Auto Touch</p>
 
 <p>Ao tocar em "Começar" na tela da apresentação inicial do primeiro uso, você confirma que leu e aceita estes Termos; você pode parar de usar e desinstalar o App a qualquer momento. O App é uma ferramenta de automação de tela no dispositivo,
 opera no modelo "gratuito + anúncios" e precisa de conexão de rede para oferecer esses recursos por completo.</p>

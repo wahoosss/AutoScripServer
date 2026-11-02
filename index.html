@@ -17,11 +17,17 @@
     - index_zh.html (Chinese) is the AUTHORITATIVE wording and this file mirrors it section by section — when the
       Chinese changes, update this AND every other language copy (index_ja/ko/de/pt/es/id/fr.html) in the same
       commit, never half of it;
+      REGISTERED EXCEPTION FOR THIS ROUND (user decision: "Chinese first, localize later"): the input / collection /
+      run-report items were added to the Chinese and this English copy only; the other seven language copies were
+      deliberately left untouched and are tracked as a to-do in SPEC chapter 14. Fill all seven in the localization
+      task and delete this exception note; until then those seven keep the previous wording (no new subsection,
+      previous effective date) and must not be treated as in sync;
     - whenever a new data processor (ad / analytics / consent-management SDK) is actually integrated, add its name,
       data scope and official privacy-policy link here (and in every language copy) BEFORE deploying the release;
     - verified SDK links (WebFetch-checked, do not fabricate): Google privacy https://policies.google.com/privacy,
       Google ads personalization https://policies.google.com/technologies/ads, Firebase privacy & security
-      https://firebase.google.com/support/privacy (note: https://firebase.google.com/policies is 404, do not use);
+      https://firebase.google.com/support/privacy, PostHog privacy https://posthog.com/privacy (WebFetch-checked Nov 2026, not 404)
+      (note: https://firebase.google.com/policies is 404, do not use);
     - style: use <strong> only for genuine key promises (no bold walls); the privacy section order is fixed as
       "0 at-a-glance → 1 consent → 2 collection → 3 accessibility → 4 third-party SDKs → 5 storage/sharing →
       6 rights → 7 minors → 8 updates → 9 contact" — the at-a-glance card and the accessibility section are the
@@ -105,7 +111,7 @@
 
 <!-- ============================ Part 1: Privacy Policy ============================ -->
 <h2 class="doc-title" id="privacy">Privacy Policy</h2>
-<p class="meta">Effective date: September 2026｜Product: Auto Touch</p>
+<p class="meta">Effective date: November 2026｜Product: Auto Touch</p>
 
 <p>The App is a tool that runs on your phone to play back the on-screen automation scripts you build yourself. It operates on a
 "free + ads" basis, so it connects to the network to load ads and, once you consent, reports the minimal runtime statistics and
@@ -119,13 +125,14 @@ Data Protection Regulation (GDPR). Here is a quick summary first, then the detai
     <li>The App stays free through Google AdMob ads, which use device, network and advertising-identifier (GAID) information.</li>
     <li>On first launch you can consent or decline: consent = personalized ads + analytics on; decline = non-personalized ads only, analytics off. <strong>Either way, every on-device feature keeps working.</strong></li>
     <li>We do not collect your contacts, SMS, call logs, photos or precise location, and we never read passwords or payment details you type in other apps.</li>
+    <li>The text you queue up for input actions, the screen text and screenshots collected by collection actions, and the run reports (time, position and content of each step) <strong>also stay on your device</strong> — <strong>not a single byte of them is reported</strong>. Exporting a spreadsheet and clearing records happen only when you tap them.</li>
   </ul>
 </div>
 
 <h2>1. How we obtain your consent</h2>
 <p>On first launch, the App shows this document on the last onboarding screen with a pre-checked confirmation box. Your consent is based on <strong>the act of you actively tapping "Get Started"</strong>, not on any default state:</p>
 <ul>
-  <li><strong>Leave it checked and tap "Get Started" = consent</strong>: personalized ads and Google Firebase analytics are enabled;</li>
+  <li><strong>Leave it checked and tap "Get Started" = consent</strong>: personalized ads and analytics (Google Firebase and PostHog) are enabled;</li>
   <li><strong>Uncheck it, then tap "Get Started" = decline</strong>: analytics stays off and your usage and crash data are not collected; to keep the App free, ads are still shown, but only non-personalized ones;</li>
   <li>Consenting or declining does not affect recording or running scripts — all on-device features of the App remain fully usable.</li>
 </ul>
@@ -140,7 +147,17 @@ directly decides whether ads are personalized and whether analytics is enabled, 
 <p>The tap/swipe positions, coordinates, durations, delays, loop counts you mark in the floating window, and the script names and descriptions you fill in yourself, are all written to the App's private directory on your device.
 They are not uploaded and are not used for ad targeting. Uninstalling the App deletes them.</p>
 
-<h3>2.2 Information used for ad delivery (happens whether or not you consent to personalization)</h3>
+<h3>2.2 Input text, collected content and run reports: also stay on your device</h3>
+<p>The App offers three further optional building blocks. Everything they produce is written to the App's private directory on your device:
+<strong>it is never uploaded and never enters the analytics or crash-reporting pipeline</strong>:</p>
+<ul>
+  <li><strong>Input actions</strong>: the lines of text you type into a script as the content to be entered (together with the order they are used in), saved on your device along with the script;</li>
+  <li><strong>Collection actions</strong>: only when you put a collection action into a script and the run reaches that step does the App read the text of the controls on the current screen, or capture the current screen. Collected text is written into the on-device run record; screenshots go into a <code>screenshots</code> subdirectory of the App's private directory — <strong>they are not added to your system gallery</strong> and are not readable by other apps on your phone. At most the 50 most recent screenshots, about 20 MB in total, are kept; older ones are deleted automatically.</li>
+  <li><strong>Run reports</strong>: for each run, the time of every step, the action name, the tap position and any input or collected content are recorded so you can check the flow afterwards. Only the 100 most recent runs are kept; you can view them in the App, delete a single run or clear all records.</li>
+</ul>
+<p>The exported CSV file is produced only when you tap "Export", and is written to the system "Downloads" directory; what you do with it afterwards is entirely up to you. Deleting reports, clearing records, uninstalling the App or clearing app data all remove the content above.</p>
+
+<h3>2.3 Information used for ad delivery (happens whether or not you consent to personalization)</h3>
 <p>To load and serve ads and to perform deduplication, attribution and anti-fraud, the ad SDK (Google AdMob) processes the following:</p>
 <ul>
   <li>Device and app information: device model, brand, OS version, screen resolution and pixel density, app version, language and region;</li>
@@ -149,22 +166,24 @@ They are not uploaded and are not used for ad targeting. Uninstalling the App de
 </ul>
 <p>When you consent, Google may use the above for personalized targeting; when you decline, ads are served non-personally (see section 1). Ad content does not read your script content or coordinates.</p>
 
-<h3>2.3 Information used for analytics and crash diagnosis (collected only after you consent)</h3>
-<p>Only after you make a consent choice as described in section 1 (for EEA/UK users, consenting to analytics in the UMP interface) does the App enable Google Firebase Analytics, which then collects:</p>
+<h3>2.4 Information used for analytics and crash diagnosis (collected only after you consent)</h3>
+<p>Only after you make a consent choice as described in section 1 (for EEA/UK users, consenting to analytics in the UMP interface) does the App enable analytics, which then collects:</p>
 <ul>
-  <li>Usage information: events such as feature-tap counts and the success/failure result codes of script runs;</li>
-  <li>Diagnostic information: crash stacks and where they occur, for stability troubleshooting.</li>
+  <li>Usage information: events such as feature taps, page views, launches and foreground duration, and the success/failure result codes of script runs; these usage events are received by both Google Firebase Analytics and PostHog, one copy each;</li>
+  <li>Diagnostic information: crash stacks and where they occur, for stability troubleshooting; crashes are reported only through Google Firebase Analytics — PostHog does not enable automatic crash capture.</li>
 </ul>
-<p>If you decline, Firebase is never initialized and none of the above usage and crash data leaves your device — not a single byte.</p>
+<p>Reported usage information contains only behavioural values of the "which button was tapped, did this run succeed" kind. <strong>It never includes your script names, the text queued for input, collected screen content or screenshots, any field of a run report, and never coordinates.</strong> Analytics uses a randomly generated anonymous identifier to distinguish devices and app versions (stored on your device, used to deduplicate events across sessions, not an IMEI / Android ID); the App has no account system and never links any real identity to it.
+If you decline, neither Firebase nor PostHog is initialized and none of the above usage and crash data leaves your device — not a single byte.</p>
 
 <h2>3. The Accessibility permission: why it is needed, and what it does not do</h2>
 <p>The App needs the system "Accessibility service" permission to perform automatic taps and swipes — the common way automation tools of this kind implement clicks. About this permission, please note:</p>
 <ul>
   <li>You enable it yourself in system settings and can turn it off in the same place at any time; once off, the App immediately loses all automation ability;</li>
-  <li>The App uses it only to run <strong>the scripts you build yourself</strong>; it does not silently scan, record or upload the screen content of other apps in the background;</li>
+  <li>The App uses it only to run <strong>the scripts you build yourself</strong>; it does not silently scan, record or upload the screen content of other apps in the background. Only when you put a "collect screen text" or "screenshot" action into a script does the App read the text or capture the screen at that step, and the result is written to your device only (see section 2.2);</li>
   <li>Sensitive content you type in other apps — passwords, payment details and the like — is not recognized, recorded or uploaded by the App.</li>
 </ul>
-<p class="note">Recommendation: do not run automation scripts on pages involving payment, banking or identity verification; script coordinates are stored on your device, so please be mindful of any information they may contain when you share or back up your phone.</p>
+<p class="note">Recommendation: do not run automation scripts on pages involving payment, banking or identity verification; script coordinates are stored on your device, so please be mindful of any information they may contain when you share or back up your phone.
+If a script contains a "collect screen text" or "screenshot" action, whatever is on screen at that moment (which may include messages other people sent you) is written into the on-device run record and screenshot folder, so use those two actions only on pages where you really need them.</p>
 
 <h2>4. List of third-party SDKs</h2>
 <p>Every third-party SDK the App integrates is listed below, each in a single sentence covering "who it is, what data it handles, and what it is for"; the full and current handling is governed by each provider's official privacy policy (follow the link to view it).
@@ -172,16 +191,17 @@ They are not uploaded and are not used for ad targeting. Uninstalling the App de
 <ul>
   <li><strong>Google AdMob (Google Mobile Ads SDK)</strong>: serves ads; handles device and network information and the advertising identifier (GAID) for delivery, deduplication, attribution and anti-fraud; personalized when you consent, non-personalized when you decline, and you can reset or turn off the ad identifier in system settings. See <a href="https://policies.google.com/technologies/ads">policies.google.com/technologies/ads</a> and <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>;</li>
   <li><strong>Google Firebase Analytics</strong>: enabled only after you consent; collects usage and crash events and some device information for feature-usability statistics and stability troubleshooting; never initialized or uploading if you decline. See <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a>;</li>
+  <li><strong>PostHog (PostHog Android SDK)</strong>: a product-analytics backend enabled only after you consent; it collects feature-usage events (launches, page views, button taps, script-run result codes and similar values), basic app and device information (operating system, device model, screen parameters, language and region, network type), the app identifier and version, and a randomly generated anonymous identifier; it does not include script names, coordinates, input text, collected content or screenshots, and crashes are not reported through it. Reports go over HTTPS to <strong>PostHog's US cloud (https://us.i.posthog.com)</strong>; its server transiently uses the request's IP address to derive a coarse region (country/province/city) and then discards it, never retaining your IP (this project has enabled "Discard client IP" in the PostHog console). The App does not enable PostHog's session replay or screen-recording features; never initialized or uploading if you decline. See <a href="https://posthog.com/privacy">posthog.com/privacy</a>;</li>
   <li><strong>Google User Messaging Platform (UMP)</strong>: shows EEA/UK users a compliant consent interface and records and passes on your consent choices for AdMob and Firebase to read; handles basic device and app information and an approximate region. See <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>;</li>
   <li><strong>Google Play Services</strong>: provides underlying platform capabilities such as the advertising identifier (GAID), from which the App reads the ad ID. See <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.</li>
 </ul>
 
 <h2>5. Storage, sharing and protection of information</h2>
 <ul>
-  <li>Where and how long: on-device data lives in the App's private directory; ad and analytics data reported over the network is handled by Google per its policies, and data the App reports to its server is kept for at most 12 months, then deleted or anonymized;</li>
-  <li>Transmission security: all network requests use HTTPS, and ad and analytics requests do not carry your script content;</li>
+  <li>Where and how long: on-device data (scripts, queued input text, collected content, screenshots and run reports) lives in the App's private directory, with run reports kept for the 100 most recent runs and screenshots for the 50 most recent ones; ad and analytics data reported over the network is handled by Google and PostHog per their respective policies, and data the App reports to its server is kept for at most 12 months, then deleted or anonymized;</li>
+  <li>Transmission security: all network requests use HTTPS, and ad and analytics requests do not carry your script content or collected content;</li>
   <li>Scope of sharing: we share with the third parties above only as necessary to provide ads, analytics and troubleshooting, and we never sell your personal information; we may disclose information where required by law or by a competent authority, and will notify you to the extent permitted;</li>
-  <li>Cross-border transfer: Google AdMob / Firebase / UMP may involve transferring data abroad (e.g. to Google's global servers); we rely on this document and the relevant third parties' Standard Contractual Clauses (SCC) and other compliance mechanisms as the transfer basis.</li>
+  <li>Cross-border transfer: Google AdMob / Firebase / UMP and PostHog may involve transferring data abroad (e.g. to Google's global servers, or PostHog's US cloud servers); we rely on this document and the relevant third parties' Standard Contractual Clauses (SCC) and other compliance mechanisms as the transfer basis.</li>
 </ul>
 
 <h2>6. Your controls and rights</h2>
@@ -189,9 +209,10 @@ They are not uploaded and are not used for ad targeting. Uninstalling the App de
 <ul>
   <li>Consent choice: on the last onboarding screen, via the checkbox; EEA/UK users can make and change their choice in the Google consent interface (UMP);</li>
   <li>Turn off personalized ads: reset or turn off the device advertising identifier (GAID) in system settings — you will still see ads, just no longer interest-targeted;</li>
-  <li>Stop analytics: decline consent, or clear app data and then choose "decline" again, to disable Firebase analytics;</li>
+  <li>Stop analytics: decline consent, or clear app data and then choose "decline" again, to disable analytics (Firebase and PostHog);</li>
   <li>Block networking: disallow the App's network access in system "App management" — ads then cannot load and runtime data cannot be reported, but your on-device scripts and execution are unaffected;</li>
-  <li>Delete on-device data: delete individual scripts in the App, or use "Settings → Apps → Storage → Clear data" to wipe everything at once; uninstalling the App also deletes it.</li>
+  <li>Delete on-device data: delete individual scripts in the App, delete a single run or clear all records on the "Run reports" page, or use "Settings → Apps → Storage → Clear data" to wipe everything at once; uninstalling the App also deletes it;</li>
+  <li>Export and sharing: you can export run records to a spreadsheet file yourself (written to the system "Downloads" directory); the App never sends that content to any third party.</li>
 </ul>
 <p>GDPR data-subject rights (for users in the EEA): you have the right to access, rectify and erase your personal data, to restrict or object to its processing, to data portability, and to withdraw your consent at any time (withdrawal does not affect processing already carried out before withdrawal),
 and the right to lodge a complaint with the data-protection supervisory authority of your member state of residence. To exercise these rights or withdraw consent, email <a href="mailto:wallehu99@gmail.com">wallehu99@gmail.com</a> and include the app version number (see "Settings → Version").</p>
@@ -207,13 +228,14 @@ and the right to lodge a complaint with the data-protection supervisory authorit
 
 <!-- ============================ Part 2: Terms of Service ============================ -->
 <h2 class="doc-title" id="terms">Terms of Service</h2>
-<p class="meta">Effective date: September 2026｜Product: Auto Touch</p>
+<p class="meta">Effective date: November 2026｜Product: Auto Touch</p>
 
 <p>By tapping "Get Started" on the first-launch onboarding screen, you confirm that you have read and agree to these Terms; you may stop using and uninstall the App at any time. The App is a tool that provides on-device on-screen automation,
 operating on a "free + ads" basis, and it needs a network connection to provide these capabilities in full.</p>
 
 <h2>1. What we provide</h2>
-<p>The App provides the following: on your phone, it records and saves a set of operation scripts (tap by coordinate, tap by control text, swipe, Home key, Back key) and runs them automatically in the order and with the delays you arrange.
+<p>The App provides the following: on your phone, it records and saves a set of operation scripts (tap by coordinate, tap by control text, swipe, Home key, Back key, plus typing text into an input field and collecting screen text or a screenshot) and runs them automatically in the order and with the delays you arrange,
+while keeping run reports you can view and export.
 The App does not perform any action you have not arranged, and it offers no content, transactions or managed services on your behalf.</p>
 <p>All features of the App are free; there are no fees, no subscriptions and no paid unlocks. If you see in-app entry points claiming to "pay to unlock scripts" or "speed up execution", those are deceptive ad content — please do not trust them.</p>
 
@@ -233,6 +255,7 @@ The App does not perform any action you have not arranged, and it offers no cont
   <li>harass others, send bulk irrelevant messages, or infringe others' rights;</li>
   <li>circumvent the security checks of other apps, or access data or features forbidden by their terms;</li>
   <li>maliciously drain the App's ad revenue by scripting fake clicks or impressions;</li>
+  <li>use collection actions or run reports to gather and keep other people's personal information (such as chat records or identity-document content) and redistribute it;</li>
   <li>crack, reverse-engineer or redistribute the App, or remove or alter the App's branding and ad display.</li>
 </ul>
 <p class="note">Most apps' terms prohibit automation scripts and external tools. Before using the App, first confirm that the target app permits automated operation; otherwise you bear any resulting consequences, such as account risk or data loss.</p>
@@ -247,7 +270,7 @@ The App does not perform any action you have not arranged, and it offers no cont
 </ul>
 
 <h2>5. Data and backup</h2>
-<p>The scripts you create are stored on your device only and belong to you. The App has no backup duty: switching devices, clearing data or uninstalling the App loses all scripts. How script data is handled (including what, if anything, is reported for ads and analytics) is described in the Privacy Policy on this page.</p>
+<p>The scripts you create, the text you queue for input, the content you collect and the run reports are stored on your device only and belong to you. The App has no backup duty: switching devices, clearing data or uninstalling the App loses all scripts and records (run reports keep only the 100 most recent runs and screenshots only the 50 most recent ones, older entries being cleaned up automatically); use the in-app export when you need to keep something. How this data is handled (including what, if anything, is reported for ads and analytics) is described in the Privacy Policy on this page.</p>
 
 <h2>6. Intellectual property</h2>
 <p>The intellectual property of the App's program, its interface design and related materials other than user content belongs to the developer or the respective rights holders. The rights to the script content you create using the App belong to you or the original rights holders.</p>

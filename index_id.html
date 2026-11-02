@@ -18,7 +18,8 @@
     - whenever a new data processor (ad / analytics / consent-management SDK) is integrated, add its name, data scope and
       official privacy link here (and in every copy) BEFORE deploying;
     - verified SDK links (do not fabricate): https://policies.google.com/privacy,
-      https://policies.google.com/technologies/ads, https://firebase.google.com/support/privacy
+      https://policies.google.com/technologies/ads, https://firebase.google.com/support/privacy,
+      https://posthog.com/privacy (WebFetch-checked Nov 2026, not 404)
       (https://firebase.google.com/policies is 404, do not use);
     - style: use <strong> only for genuine key promises; privacy section order is fixed as
       "0 at-a-glance → 1 consent → 2 collection → 3 accessibility → 4 third-party SDKs → 5 storage/sharing →
@@ -102,7 +103,7 @@
 
 <!-- ============================ Bagian 1: Kebijakan Privasi ============================ -->
 <h2 class="doc-title" id="privacy">Kebijakan Privasi</h2>
-<p class="meta">Tanggal berlaku: September 2026 | Produk: Auto Touch</p>
+<p class="meta">Tanggal berlaku: November 2026 | Produk: Auto Touch</p>
 
 <p>Aplikasi ini adalah alat yang memutar skrip otomatisasi layar buatan Anda sendiri, berjalan di ponsel Anda. Ia beroperasi dengan model "gratis + iklan",
 sehingga terhubung ke jaringan untuk memuat iklan dan, setelah Anda menyetujui, mengirimkan statistik runtime dan informasi crash yang diperlukan. Aplikasi ini didistribusikan
@@ -121,7 +122,7 @@ melalui Google Play, dan kepatuhan privasinya mengikuti kebijakan Google Play se
 <h2>1. Bagaimana kami memperoleh persetujuan Anda</h2>
 <p>Pada peluncuran pertama, Aplikasi menampilkan dokumen ini di layar onboarding terakhir dengan kotak centang yang sudah tercentang secara default. Persetujuan Anda didasarkan<strong>pada tindakan Anda menekan "Mulai" secara aktif</strong>, bukan pada status default:</p>
 <ul>
-  <li><strong>Biarkan tercentang dan tekan "Mulai" = setuju</strong>: iklan terpersonalisasi dan Google Firebase Analytics diaktifkan;</li>
+  <li><strong>Biarkan tercentang dan tekan "Mulai" = setuju</strong>: iklan terpersonalisasi dan analitik (Google Firebase dan PostHog) diaktifkan;</li>
   <li><strong>Kosongkan centang lalu tekan "Mulai" = tolak</strong>: analitik tetap mati dan data penggunaan serta crash Anda tidak dikumpulkan; agar Aplikasi tetap gratis, iklan masih ditampilkan, tetapi hanya yang non-pribadi;</li>
   <li>Setuju atau tolak tidak memengaruhi merekam maupun menjalankan skrip — semua fungsi Aplikasi di perangkat tetap dapat digunakan sepenuhnya.</li>
 </ul>
@@ -146,12 +147,12 @@ Data itu tidak diunggah dan tidak dipakai sebagai dasar penargetan iklan. Mencop
 <p>Saat Anda menyetujui, Google boleh memakai informasi di atas untuk penargetan terpersonalisasi; saat Anda menolak, iklan dikirim secara non-pribadi (lihat bagian 1). Konten iklan tidak membaca isi maupun koordinat skrip Anda.</p>
 
 <h3>2.3 Informasi untuk analitik dan diagnosis crash (hanya dikumpulkan setelah Anda menyetujui)</h3>
-<p>Hanya setelah Anda membuat pilihan persetujuan sebagaimana dijelaskan di bagian 1 (untuk pengguna EEA/Inggris, menyetujui analitik di UMP), Aplikasi mengaktifkan Google Firebase Analytics, yang kemudian mengumpulkan:</p>
+<p>Hanya setelah Anda membuat pilihan persetujuan sebagaimana dijelaskan di bagian 1 (untuk pengguna EEA/Inggris, menyetujui analitik di UMP), Aplikasi mengaktifkan analitik, yang kemudian mengumpulkan:</p>
 <ul>
-  <li>Informasi penggunaan: peristiwa seperti jumlah ketukan pada fitur dan kode hasil sukses/gagal dari eksekusi skrip;</li>
-  <li>Informasi diagnostik: tumpukan crash dan tempat kejadiannya, untuk penelusuran stabilitas.</li>
+  <li>Informasi penggunaan: peristiwa seperti ketukan pada fitur, tampilan layar, peluncuran dan durasi latar depan, serta kode hasil sukses/gagal dari eksekusi skrip; peristiwa penggunaan ini diterima oleh Google Firebase Analytics dan PostHog, masing-masing satu salinan;</li>
+  <li>Informasi diagnostik: tumpukan crash dan tempat kejadiannya, untuk penelusuran stabilitas; crash hanya dilaporkan melalui Google Firebase Analytics — PostHog tidak mengaktifkan penangkapan crash otomatis.</li>
 </ul>
-<p>Jika Anda menolak, Firebase tidak pernah diinisialisasi, dan sama sekali tidak ada data penggunaan maupun crash di atas yang keluar dari perangkat Anda — bahkan satu byte pun.</p>
+<p>Informasi penggunaan yang dilaporkan hanya berisi nilai perilaku seperti "tombol mana yang ditekan, apakah eksekusi ini berhasil"; tidak pernah menyertakan nama skrip, teks yang disiapkan untuk input, konten layar atau tangkapan layar yang dikumpulkan, bidang mana pun dari laporan eksekusi, maupun koordinat. Analitik memakai pengenal anonim yang dibuat secara acak untuk membedakan perangkat dan versi aplikasi (disimpan di perangkat Anda, dipakai untuk deduplikasi lintas peristiwa, bukan IMEI / Android ID); Aplikasi tidak memiliki sistem akun dan tidak pernah menautkan identitas nyata apa pun padanya. Jika Anda menolak, baik Firebase maupun PostHog tidak pernah diinisialisasi, dan sama sekali tidak ada data penggunaan maupun crash di atas yang keluar dari perangkat Anda — bahkan satu byte pun.</p>
 
 <h2>3. Izin Aksesibilitas: mengapa dibutuhkan, dan apa yang tidak dilakukannya</h2>
 <p>Aplikasi ini memerlukan izin "Layanan Aksesibilitas" sistem untuk melakukan ketukan dan geseran otomatis — cara umum alat otomatisasi semacam ini mengimplementasikan klik. Mengenai izin ini, ketahuilah:</p>
@@ -168,16 +169,17 @@ Data itu tidak diunggah dan tidak dipakai sebagai dasar penargetan iklan. Mencop
 <ul>
   <li><strong>Google AdMob (Google Mobile Ads SDK)</strong>: mengirim iklan; memproses informasi perangkat dan jaringan serta pengenal iklan (GAID) untuk pengiriman, deduplikasi, atribusi, dan pencegahan penyalahgunaan; terpersonalisasi saat Anda setuju, non-pribadi saat Anda menolak, dan Anda dapat mengatur ulang atau mematikan pengenal iklan di pengaturan sistem. Lihat <a href="https://policies.google.com/technologies/ads">policies.google.com/technologies/ads</a> dan <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>;</li>
   <li><strong>Google Firebase Analytics</strong>: hanya diaktifkan setelah Anda setuju; mengumpulkan peristiwa penggunaan dan crash serta sebagian informasi perangkat, untuk statistik kegunaan fitur dan penelusuran stabilitas; tidak diinisialisasi maupun mengunggah jika Anda menolak. Lihat <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a>;</li>
+  <li><strong>PostHog (PostHog Android SDK)</strong>: backend analitik produk yang hanya diaktifkan setelah Anda setuju; mengumpulkan peristiwa penggunaan fitur (peluncuran, tampilan layar, ketukan tombol, kode hasil eksekusi skrip, dan nilai serupa), informasi dasar aplikasi dan perangkat (sistem operasi, model perangkat, parameter layar, bahasa dan wilayah, jenis jaringan), pengenal dan versi aplikasi, serta satu pengenal anonim yang dibuat secara acak; tidak menyertakan nama skrip, koordinat, teks input, konten yang dikumpulkan, maupun tangkapan layar, dan crash tidak dilaporkan melaluinya. Laporan dikirim melalui HTTPS ke <strong>cloud AS PostHog (https://us.i.posthog.com)</strong>; servernya sementara memakai alamat IP permintaan untuk menurunkan wilayah kasar (negara/provinsi/kota) lalu membuangnya, tanpa menyimpan IP Anda (proyek ini mengaktifkan "Discard client IP" di konsol PostHog). Aplikasi tidak mengaktifkan replay sesi maupun perekaman layar PostHog; tidak diinisialisasi maupun mengunggah jika Anda menolak. Lihat <a href="https://posthog.com/privacy">posthog.com/privacy</a>;</li>
   <li><strong>Google User Messaging Platform (UMP)</strong>: menampilkan antarmuka persetujuan yang patuh kepada pengguna EEA/Inggris, mencatat dan meneruskan pilihan persetujuan Anda agar dibaca oleh AdMob dan Firebase; memproses informasi dasar perangkat dan aplikasi serta wilayah kasar. Lihat <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>;</li>
   <li><strong>Google Play Services (Layanan Google Play)</strong>: menyediakan kapabilitas platform mendasar seperti pengenal iklan (GAID), yang darinya Aplikasi membaca pengenal iklan. Lihat <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.</li>
 </ul>
 
 <h2>5. Penyimpanan, pembagian, dan perlindungan informasi</h2>
 <ul>
-  <li>Lokasi dan lama penyimpanan: data perangkat disimpan di direktori privat Aplikasi; data iklan dan analitik yang dikirim melalui jaringan ditangani Google sesuai kebijakannya, dan data yang dikirim Aplikasi ke servernya disimpan paling lama 12 bulan, lalu dihapus atau dianonimkan;</li>
+  <li>Lokasi dan lama penyimpanan: data perangkat disimpan di direktori privat Aplikasi; data iklan dan analitik yang dikirim melalui jaringan ditangani Google dan PostHog sesuai kebijakan masing-masing, dan data yang dikirim Aplikasi ke servernya disimpan paling lama 12 bulan, lalu dihapus atau dianonimkan;</li>
   <li>Keamanan transmisi: semua permintaan jaringan memakai HTTPS, dan permintaan iklan maupun analitik tidak membawa isi skrip Anda;</li>
   <li>Lingkup pembagian: kami berbagi dengan pihak ketiga di atas hanya sejauh diperlukan untuk menyediakan iklan, analitik, dan pemecahan masalah, dan kami tidak pernah menjual informasi pribadi Anda; bila diwajibkan oleh hukum atau oleh otoritas berwenang, kami dapat memberikannya dan akan memberi tahu Anda sejauh yang diizinkan;</li>
-  <li>Transfer lintas batas: Google AdMob / Firebase / UMP dapat melibatkan transfer data ke luar negeri (misalnya ke server global Google); kami berpijak pada dokumen ini dan Klausul Kontraktual Standar (SCC) pihak ketiga terkait serta mekanisme kepatuhan lain sebagai dasar transfer.</li>
+  <li>Transfer lintas batas: Google AdMob / Firebase / UMP dan PostHog dapat melibatkan transfer data ke luar negeri (misalnya ke server global Google atau server cloud AS PostHog); kami berpijak pada dokumen ini dan Klausul Kontraktual Standar (SCC) pihak ketiga terkait serta mekanisme kepatuhan lain sebagai dasar transfer.</li>
 </ul>
 
 <h2>6. Kontrol dan hak Anda</h2>
@@ -185,7 +187,7 @@ Data itu tidak diunggah dan tidak dipakai sebagai dasar penargetan iklan. Mencop
 <ul>
   <li>Pilihan persetujuan: di layar onboarding terakhir melalui kotak centang; pengguna EEA/Inggris dapat membuat dan mengubah pilihan di antarmuka persetujuan Google (UMP);</li>
   <li>Matikan iklan terpersonalisasi: atur ulang atau matikan pengenal iklan perangkat (GAID) di pengaturan sistem — Anda tetap akan melihat iklan, hanya saja tidak lagi ditargetkan berdasarkan minat;</li>
-  <li>Hentikan analitik: tolak persetujuan, atau hapus data aplikasi lalu pilih "tolak" lagi, untuk mematikan analitik Firebase;</li>
+  <li>Hentikan analitik: tolak persetujuan, atau hapus data aplikasi lalu pilih "tolak" lagi, untuk mematikan analitik (Firebase dan PostHog);</li>
   <li>Blokir jaringan: larang akses jaringan Aplikasi di "Manajemen aplikasi" sistem — iklan tidak akan dapat dimuat dan data runtime tidak dapat dikirim, tetapi skrip dan eksekusi Anda di perangkat tidak terpengaruh;</li>
   <li>Hapus data perangkat: hapus skrip tertentu di dalam Aplikasi, atau gunakan "Setelan → Aplikasi → Penyimpanan → Hapus data" untuk menghapus semuanya sekaligus; mencopot Aplikasi juga akan menghapusnya.</li>
 </ul>
@@ -203,7 +205,7 @@ serta berhak mengajukan pengaduan kepada otoritas pengawas perlindungan data di 
 
 <!-- ============================ Bagian 2: Ketentuan Layanan ============================ -->
 <h2 class="doc-title" id="terms">Ketentuan Layanan</h2>
-<p class="meta">Tanggal berlaku: September 2026 | Produk: Auto Touch</p>
+<p class="meta">Tanggal berlaku: November 2026 | Produk: Auto Touch</p>
 
 <p>Dengan menekan "Mulai" di layar onboarding peluncuran pertama, Anda menyatakan telah membaca dan menyetujui Ketentuan ini; Anda dapat berhenti menggunakan dan mencopot Aplikasi kapan pun. Aplikasi ini adalah alat otomatisasi layar di perangkat,
 beroperasi dengan model "gratis + iklan", dan memerlukan koneksi jaringan untuk menyediakan kapabilitas ini secara penuh.</p>

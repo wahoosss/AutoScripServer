@@ -17,7 +17,8 @@
     - whenever a new data processor (ad / analytics / consent-management SDK) is integrated, add its name, data scope and
       official privacy link here (and in every copy) BEFORE deploying;
     - verified SDK links (do not fabricate): https://policies.google.com/privacy,
-      https://policies.google.com/technologies/ads, https://firebase.google.com/support/privacy
+      https://policies.google.com/technologies/ads, https://firebase.google.com/support/privacy,
+      https://posthog.com/privacy (WebFetch-checked Nov 2026, not 404)
       (https://firebase.google.com/policies is 404, do not use);
     - style: use <strong> only for genuine key promises; privacy section order is fixed as
       "0 at-a-glance → 1 consent → 2 collection → 3 accessibility → 4 third-party SDKs → 5 storage/sharing →
@@ -101,7 +102,7 @@
 
 <!-- ============================ 제1부：개인정보 처리방침 ============================ -->
 <h2 class="doc-title" id="privacy">개인정보 처리방침</h2>
-<p class="meta">시행일：2026 년 9 월｜적용 제품：Auto Touch</p>
+<p class="meta">시행일：2026 년 11 월｜적용 제품：Auto Touch</p>
 
 <p>본 앱은 사용자의 휴대폰에서 사용자가 직접 만든 화면 자동화 스크립트를 실행하는 도구입니다. 「무료 + 광고」로 운영되므로 광고를 불러오기 위해 통신하며,
 동의 후 필요한 실행 통계와 크래시 정보를 전송합니다. Google Play 를 통해 배포되며, 개인정보 보호는 Google Play 정책과 EU 일반 데이터 보호 규정(GDPR)을 따릅니다.
@@ -120,7 +121,7 @@
 <h2>1. 동의를 얻는 방식</h2>
 <p>첫 실행 시 본 앱은 온보딩 마지막 화면에 본 방침을 전시하고 기본적으로 체크된 확인 상자를 제공합니다. 동의는 기본 상태가 아니라 <strong>사용자가 직접 「시작하기」를 누르는 행위</strong>로 판단됩니다:</p>
 <ul>
-  <li><strong>체크한 채로 「시작하기」를 누름 = 동의</strong>: 개인화 광고와 Google Firebase 분석을 활성화합니다;</li>
+  <li><strong>체크한 채로 「시작하기」를 누름 = 동의</strong>: 개인화 광고와 통계 분석(Google Firebase 및 PostHog)을 활성화합니다;</li>
   <li><strong>체크 해제 후 「시작하기」를 누름 = 거부</strong>: 분석을 활성화하지 않고 사용 및 크래시 데이터를 수집하지 않습니다. 무료 유지를 위해 광고는 계속 표시되지만, 비개인화 광고로 전환됩니다;</li>
   <li>동의·거부 모두 스크립트 녹화와 실행에 영향을 주지 않으며, 본 앱의 모든 기기 기능은 계속 사용할 수 있습니다.</li>
 </ul>
@@ -145,12 +146,12 @@
 <p>동의 시 Google 이 위 정보를 개인화 타기팅에 사용할 수 있고, 거부 시 광고는 비개인화 방식으로 전달됩니다(「1」 참조). 광고 내용은 사용자의 스크립트 내용이나 좌표를 읽지 않습니다.</p>
 
 <h3>2.3 통계 및 크래시 조사에 사용하는 정보(동의 후에만 수집)</h3>
-<p>「1」에 따라 동의 선택을 한 후(EEA/영국 사용자는 UMP 에서 분석에 동의한 후)에만 본 앱은 Google Firebase Analytics 를 활성화하며 다음을 수집합니다:</p>
+<p>「1」에 따라 동의 선택을 한 후(EEA/영국 사용자는 UMP 에서 분석에 동의한 후)에만 본 앱은 분석(Google Firebase Analytics 및 PostHog)을 활성화하며 다음을 수집합니다:</p>
 <ul>
-  <li>사용 정보: 기능 탭 횟수, 스크립트 실행 성공/실패 결과 코드 등의 이벤트;</li>
-  <li>진단 정보: 안정성 조사를 위한 크래시 스택과 발생 위치.</li>
+  <li>사용 정보: 기능 탭 횟수, 페이지 조회, 기동 및 포어그라운드 유지 시간, 스크립트 실행 성공/실패 결과 코드 등의 이벤트; 이러한 사용 이벤트는 Google Firebase Analytics 와 PostHog 가 각각 하나씩 수신합니다;</li>
+  <li>진단 정보: 안정성 조사를 위한 크래시 스택과 발생 위치. 크래시는 Google Firebase Analytics 로만 보고되며, PostHog 는 크래시 자동 수집을 활성화하지 않았습니다.</li>
 </ul>
-<p>거부 시 Firebase 는 초기화되지 않으며, 위의 사용 및 크래시 데이터는 단 한 바이트도 기기를 벗어나지 않습니다.</p>
+<p>보고되는 사용 정보에는 「어떤 버튼을 눌렀는지, 이번 실행이 성공했는지」와 같은 행동 값만 포함되며, 스크립트 이름·입력 준비 문자·수집된 화면 내용이나 스크린솞·실행 보고서의 임의 필드·좌표는 절대 포함하지 않습니다. 분석은 랜덤 생성된 익명 식별자를 사용하여 기기와 앱 버전을 구분하며(사용자 기기에 저장, 이벤트 간 중복 제거에 사용, IMEI / Android ID 아님), 본 앱에는 계정 체계가 없어 이에 어떠한 실제 신원도 연결하지 않습니다. 거부 시 Firebase 와 PostHog 모두 초기화되지 않으며, 위의 사용 및 크래시 데이터는 단 한 바이트도 기기를 벗어나지 않습니다.</p>
 
 <h2>3. 접근성 권한: 왜 필요한가, 그리고 무엇을 하지 않는가</h2>
 <p>본 앱은 자동 탭과 스와이프를 구현하기 위해 시스템 「접근성 서비스」 권한이 필요합니다——이것은 이러한 자동화 도구가 클릭을 구현하는 일반적인 방식입니다. 이 권한에 대해 다음을 알아 주세요:</p>
@@ -167,16 +168,17 @@
 <ul>
   <li><strong>Google AdMob(Google Mobile Ads SDK)</strong>: 광고를 전달하며, 기기·네트워크 정보와 광고 식별자(GAID)를 처리하여 전달·중복 제거·귀속·부정 방지 등에 사용합니다. 동의 시 개인화, 거부 시 비개인화로 전달하며 광고 식별자는 시스템 설정에서 재설정 또는 끌 수 있습니다. 상세: <a href="https://policies.google.com/technologies/ads">policies.google.com/technologies/ads</a> 및 <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>;</li>
   <li><strong>Google Firebase Analytics</strong>: 동의 후에만 활성화되어 사용 및 크래시 이벤트와 일부 기기 정보를 수집하고, 기능 사용 통계와 안정성 조사에 사용합니다. 거부 시 초기화하지 않고 업로드하지 않습니다. 상세: <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a>;</li>
+  <li><strong>PostHog(PostHog Android SDK)</strong>: 동의 후에만 활성화되는 제품 분석 백엔드로, 기능 사용 이벤트(실행, 페이지 조회, 버튼 탭, 스크립트 실행 결과 코드 등의 값), 앱 및 기기 기본 정보(OS, 기기 모델, 화면 파라미터, 언어 및 지역, 네트워크 유형), 앱 식별자와 버전, 그리고 랜덤 생성된 익명 식별자를 수집합니다. 스크립트 이름·좌표·입력 문자·수집 내용·스크린솞은 포함하지 않으며, 크래시는 이를 통해 보고되지 않습니다. 보고는 HTTPS 를 통해 <strong>PostHog 미국 클라우드(https://us.i.posthog.com)</strong> 로 전송되며, 해당 서버는 요청의 IP 주소를 임시로 사용하여 대략적인 지역(국가/도/시)을 도출한 직후 폐기하고 귀하의 IP 를 보관하지 않습니다(본 프로젝트는 PostHog 콘솔에서 「Discard client IP」를 활성화했습니다). 본 앱은 PostHog 의 세션 리플레이와 화면 녹화를 활성화하지 않습니다. 거부 시 초기화하지 않고 업로드하지 않습니다. 상세: <a href="https://posthog.com/privacy">posthog.com/privacy</a>;</li>
   <li><strong>Google User Messaging Platform(UMP)</strong>: EEA/영국 사용자에게 준수 동의 화면을 표시하고, 사용자의 선택을 기록하여 AdMob 과 Firebase 가 읽을 수 있도록 전달합니다. 기기·앱 기본 정보와 대략적인 지역을 처리합니다. 상세: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>;</li>
   <li><strong>Google Play 서비스(Google Play Services)</strong>: 광고 식별자(GAID) 등 기반 플랫폼 기능을 제공하며, 본 앱은 이를 통해 광고 식별자를 읽습니다. 상세: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.</li>
 </ul>
 
 <h2>5. 정보의 저장·공유·보호</h2>
 <ul>
-  <li>저장 위치와 기간: 기기 데이터는 본 앱의 비공개 디렉터리에 저장. 통신으로 전송하는 광고·통계 데이터는 Google 이 그 정책에 따라 처리하며, 본 앱 서버 전송 데이터의 최대 보관 기간은 12 개월이고 만료 시 삭제 또는 익명화합니다;</li>
+  <li>저장 위치와 기간: 기기 데이터는 본 앱의 비공개 디렉터리에 저장. 통신으로 전송하는 광고·통계 데이터는 Google 와 PostHog 가 각자의 정책에 따라 처리하며, 본 앱 서버 전송 데이터의 최대 보관 기간은 12 개월이고 만료 시 삭제 또는 익명화합니다;</li>
   <li>전송 보안: 모든 네트워크 요청은 HTTPS 를 사용하며, 광고·통계 요청에는 사용자의 스크립트 내용을 담지 않습니다;</li>
   <li>공유 범위: 위 제3자와는 광고·통계·장애 조사에 필요한 범위에서만 공유하며, 개인 정보를 판매하지 않습니다. 법률이나 소관 당국의 법적 요구가 있는 경우 법에 따라 제공할 수 있으며 허용 범위 내에서 사용자에게 통지합니다;</li>
-  <li>국경 간 이전: Google AdMob / Firebase / UMP 는 데이터의 해외 이전(Google 글로벌 서버 등)을 수반할 수 있습니다. 본 방침 및 각 제3자의 표준 계약 조항(SCC) 등 준수 메커니즘을 이전 근거로 합니다.</li>
+  <li>국경 간 이전: Google AdMob / Firebase / UMP 및 PostHog 는 데이터의 해외 이전(Google 글로벌 서버, PostHog 미국 클라우드 서버 등)을 수반할 수 있습니다. 본 방침 및 각 제3자의 표준 계약 조항(SCC) 등 준수 메커니즘을 이전 근거로 합니다.</li>
 </ul>
 
 <h2>6. 사용자의 통제와 권리</h2>
@@ -184,7 +186,7 @@
 <ul>
   <li>동의 선택: 첫 실행 온보딩 마지막 화면의 체크박스로. EEA/영국 사용자는 Google 동의 화면(UMP)에서 선택하고 언제든지 변경할 수 있습니다;</li>
   <li>개인화 광고 해제: 시스템 설정에서 기기의 광고 식별자(GAID)를 재설정 또는 끄기——광고는 계속 보이지만 더 이상 관심 기반 타기팅은 하지 않습니다;</li>
-  <li>통계 중지: 동의를 거부하거나, 앱 데이터를 지운 후 다시 「동의 안 함」을 선택하면 Firebase 분석을 비활성화할 수 있습니다;</li>
+  <li>통계 중지: 동의를 거부하거나, 앱 데이터를 지운 후 다시 「동의 안 함」을 선택하면 Firebase 및 PostHog 통계를 비활성화할 수 있습니다;</li>
   <li>통신 차단: 시스템 「앱 관리」에서 본 앱의 통신을 금지하면 광고를 불러오지 못하고 실행 데이터를 전송하지 못하지만, 기기 내 스크립트와 실행은 영향받지 않습니다;</li>
   <li>기기 데이터 삭제: 앱에서 개별 스크립트를 삭제하거나, 「설정 → 앱 → 저장공간 → 데이터 지우기」로 일괄 삭제. 앱 제거 시에도 삭제됩니다.</li>
 </ul>
@@ -202,7 +204,7 @@
 
 <!-- ============================ 제2부：이용약관 ============================ -->
 <h2 class="doc-title" id="terms">이용약관</h2>
-<p class="meta">시행일：2026 년 9 월｜적용 제품：Auto Touch</p>
+<p class="meta">시행일：2026 년 11 월｜적용 제품：Auto Touch</p>
 
 <p>첫 실행 온보딩 화면에서 「시작하기」를 누르면, 사용자가 본 약관을 읽고 동의한 것으로 봅니다. 언제든지 사용을 중단하고 본 앱을 제거할 수 있습니다. 본 앱은 기기 내 화면 자동화 능력을 제공하는 도구로,
 「무료 + 광고」로 운영되며 이러한 능력을 온전히 제공하려면 통신이 필요합니다.</p>
