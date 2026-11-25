@@ -6,14 +6,14 @@
 
     Maintenance rule:
     - Compliance baseline: distributed via Google Play; privacy compliance follows Google Play policies + GDPR (EEA/UK);
-    - this app is a free, ad-financed, networked tool; ads and diagnostics are stated in the present tense, third-party
-      SDKs are disclosed on this page;
+    - this app is a networked tool operating as free + ads + optional subscriptions; ads, subscription purchases via
+      Google Play, on-device entitlement checks and diagnostics are stated in the present tense, with third-party SDKs disclosed;
     - consent model (must match the code): the last onboarding screen shows this document with a pre-checked box; the user
       actively tapping "Loslegen" = consent, unchecking = decline. Declining still shows non-personalized ads but keeps
       Firebase analytics off and every on-device feature working. EEA/UK users additionally choose via Google UMP, and
       that choice prevails;
-    - index_zh.html (Chinese) is the AUTHORITATIVE wording; this file mirrors it section by section — when the Chinese
-      changes, update ALL language copies in the same commit, never one file;
+    - index_zh.html (Chinese) is the AUTHORITATIVE wording; this file mirrors it section by section and is synchronized
+      with the confirmed Chinese version (November 2026); future wording changes must update ALL language copies together;
     - whenever a new data processor (ad / analytics / consent-management SDK) is integrated, add its name, data scope and
       official privacy link here (and in every copy) BEFORE deploying;
     - verified SDK links (do not fabricate): https://policies.google.com/privacy,
@@ -104,17 +104,19 @@
 <h2 class="doc-title" id="privacy">Datenschutzrichtlinie</h2>
 <p class="meta">Datum des Inkrafttretens: November 2026｜Produkt: Auto Touch</p>
 
-<p>Die App ist ein Tool, das auf Ihrem Telefon die von Ihnen selbst erstellten Automatisierungsskripte für die Bildschirmbedienung abspielt. Sie arbeitet nach dem Modell „kostenlos + Finanzierung über Werbung",
+<p>Die App ist ein Tool, das auf Ihrem Telefon die von Ihnen selbst erstellten Automatisierungsskripte für die Bildschirmbedienung abspielt. Sie arbeitet nach dem Modell „kostenlos + Werbung + optionales Abonnement",
 stellt daher über das Netzwerk Werbung bereit und übertragt nach Ihrer Zustimmung die erforderlichen Laufzeitstatistiken und Absturzinformationen. Sie wird über Google Play vertrieben, und ihre
 Datenschutz-Compliance folgt den Google-Play-Richtlinien sowie der EU-Datenschutz-Grundverordnung (DSGVO). Zuerst ein kurzer Überblick, dann die Einzelheiten.</p>
 
 <div class="summary">
   <h2>0. Auf einen Blick (30 Sekunden)</h2>
   <ul>
-    <li>Die von Ihnen erstellten Skripte (Berührungspositionen, Koordinaten, Texte, Dauern, Schleifenzähler, Skriptnamen) werden<strong>nur auf dem Gerät gespeichert</strong>, nie hochgeladen und nie für die Werbeausrichtung verwendet.</li>
+    <li>Die von Ihnen erstellten Skripte (Berührungspositionen, Koordinaten, Texte, Dauern, Wiederholungszahlen, Skriptnamen) werden <strong>nur auf dem Gerät gespeichert</strong>, nie hochgeladen und nie für die Werbeausrichtung verwendet.</li>
     <li>Die App bleibt dank Google-AdMob-Werbung kostenlos; die Werbung nutzt Geräte-, Netzwerk- und Werbekennungs-Informationen (GAID).</li>
-    <li>Beim ersten Start können Sie zustimmen oder ablehnen: Zustimmung = personalisierte Werbung + Analyse ein; Ablehnung = nur nicht-personalisierte Werbung, Analyse aus. <strong>In beiden Fällen bleiben alle Funktionen auf dem Gerät nutzbar.</strong></li>
+    <li>Die App bietet ein optionales automatisch verlängertes Abonnement (Premium-Version) an. <strong>Kauf und Zahlung des Abonnements werden vollständig von Google Play abgewickelt; die App erfasst, empfängt oder speichert keinerlei Zahlungsinformationen von Ihnen</strong>. Der von der Google-Play-Abrechnung zurückgegebene Kaufbeleg (purchaseToken) und die Bestellinformationen werden nur auf Ihrem Gerät gespeichert und zur Prüfung der Abonnementberechtigung verwendet. Sie werden nicht an einen Entwicklerserver hochgeladen (die App hat keinen Abonnement-Server) und nicht zur Identifizierung Ihrer Person verwendet. Kündigung, Rückerstattung und Rechnungen werden ebenfalls in Google Play abgewickelt.</li>
+    <li>Beim ersten Start können Sie zustimmen oder ablehnen: Zustimmung = personalisierte Werbung + Analyse ein; Ablehnung = nur nicht-personalisierte Werbung, Analyse aus. <strong>In beiden Fällen bleiben alle lokalen Funktionen der App nutzbar.</strong></li>
     <li>Wir erfassen nicht Ihre Kontakte, SMS, Anrufprotokolle, Fotos oder den genauen Standort und lesen auch keine Passwörter oder Zahlungsdaten, die Sie in anderen Apps eingeben.</li>
+    <li>Texte für Eingabeaktionen, von Erfassungsaktionen gelesene Bildschirmtexte und Screenshots sowie Ausführungsberichte (einschließlich Zeit, Position und Inhalt jedes Schritts) bleiben <strong>ebenfalls nur auf dem Gerät</strong>; <strong>kein einziges Byte wird übermittelt</strong>. Tabellenexport und Löschen von Aufzeichnungen erfordern jeweils Ihr aktives Antippen.</li>
   </ul>
 </div>
 
@@ -123,7 +125,7 @@ Datenschutz-Compliance folgt den Google-Play-Richtlinien sowie der EU-Datenschut
 <ul>
   <li><strong>Ausgewählt lassen und „Loslegen" tippen = Zustimmung</strong>: personalisierte Werbung und die Analyse (Google Firebase und PostHog) werden aktiviert;</li>
   <li><strong>Abwählen und dann „Loslegen" tippen = Ablehnung</strong>: Analyse bleibt aus, Ihre Nutzungs- und Absturzdaten werden nicht erfasst; um die App kostenlos zu halten, wird weiterhin Werbung angezeigt, jedoch nur nicht-personalisierte;</li>
-  <li>Zustimmung oder Ablehnung beeinflussen weder das Aufzeichnen noch das Ausführen von Skripten — alle Funktionen auf dem Gerät bleiben vollständig nutzbar.</li>
+  <li>Zustimmung oder Ablehnung beeinflussen weder das Aufzeichnen noch das Ausführen von Skripten — alle lokalen Funktionen der App bleiben vollständig nutzbar.</li>
 </ul>
 <p class="note">Zur „nicht-personalisierten Werbung": Um eine Werbung anzufragen und anzuzeigen, überträgt das Werbe-SDK weiterhin Geräte-, Netzwerk- und Werbekennungs-Informationen an Google, und zwar für Auslieferung, Frequenzbegrenzung, Attribution und Missbrauchsbekämpfung.
 Diese Informationen werden nicht verwendet, um ein Interessensprofil von Ihnen zu erstellen oder für personalisierte Ausrichtung. „Nicht-personalisiert" schränkt die Art der Ausrichtung ein, bedeutet aber nicht, dass gar keine Daten übertragen werden.</p>
@@ -133,10 +135,19 @@ bestimmt unmittelbar, ob Werbung personalisiert und ob Analyse aktiviert ist; Si
 <h2>2. Welche Informationen wir erfassen und wofür</h2>
 
 <h3>2.1 Skriptdaten: bleiben auf dem Gerät</h3>
-<p>Die Berührungs-/Wischpositionen, Koordinaten, Dauern, Verzögerungen und Schleifenzähler, die Sie im Schwebefenster festlegen, sowie die von Ihnen selbst eingegebenen Skriptnamen und -beschreibungen werden in das private Verzeichnis der App auf Ihrem Gerät geschrieben.
+<p>Die Berührungs-/Wischpositionen, Koordinaten, Dauern, Verzögerungen und Wiederholungszahlen, die Sie im Schwebefenster festlegen, sowie die von Ihnen selbst eingegebenen Skriptnamen und -beschreibungen werden in das private Verzeichnis der App auf Ihrem Gerät geschrieben.
 Sie werden nicht hochgeladen und nicht für die Werbeausrichtung verwendet. Beim Deinstallieren der App werden sie gelöscht.</p>
 
-<h3>2.2 Informationen für die Werbeleistung (erfolgt unabhängig davon, ob Sie der Personalisierung zustimmen)</h3>
+<h3>2.2 Eingabeinhalte, Erfassungsergebnisse und Ausführungsberichte: ebenfalls nur auf dem Gerät</h3>
+<p>Die App bietet außerdem drei optionale Automatisierungsfunktionen. Die dadurch erzeugten Inhalte werden vollständig in das private Verzeichnis der App auf Ihrem Gerät geschrieben und <strong>weder hochgeladen noch in die Analyse- oder Absturzberichterstattung einbezogen</strong>:</p>
+<ul>
+  <li><strong>Eingabeaktionen</strong>: Die von Ihnen zeilenweise in ein Skript eingegebenen Texte und ihre Reihenfolge werden zusammen mit dem Skript nur auf dem Gerät gespeichert;</li>
+  <li><strong>Erfassungsaktionen</strong>: Nur wenn Sie eine Erfassungsaktion in das Skript aufnehmen und diesen Schritt ausführen, liest die App den Text der aktuell sichtbaren Bedienelemente oder erstellt einen Screenshot des aktuellen Bildschirms. Erfasste Texte werden in die lokalen Ausführungsaufzeichnungen geschrieben; Screenshots werden im Unterverzeichnis <code>screenshots</code> des privaten App-Verzeichnisses abgelegt, <strong>nicht in die Systemgalerie</strong>, und sind für andere Apps auf Ihrem Telefon nicht lesbar. Es werden höchstens die letzten 50 Screenshots mit insgesamt etwa 20 MB aufbewahrt; bei Überschreiten werden die ältesten automatisch gelöscht.</li>
+  <li><strong>Ausführungsberichte</strong>: Für jeden Lauf werden Zeit, Aktionsname, Berührungsposition sowie ein- oder erfasste Inhalte jedes Schritts aufgezeichnet, damit Sie den Ablauf später prüfen können. Berichte werden nur für die letzten 100 Läufe aufbewahrt und können in der App einzeln angesehen, einzeln gelöscht oder vollständig gelöscht werden.</li>
+</ul>
+<p>Eine CSV-Tabelle wird nur erzeugt, wenn Sie aktiv „Exportieren" antippen, und in das Systemverzeichnis „Downloads" geschrieben. Wie Sie sie danach speichern oder teilen, entscheiden Sie allein. Durch Löschen von Berichten, Leeren der Aufzeichnungen, Deinstallieren der App oder Löschen der App-Daten werden auch diese Inhalte entfernt.</p>
+
+<h3>2.3 Informationen für die Werbeleistung (erfolgt unabhängig davon, ob Sie der Personalisierung zustimmen)</h3>
 <p>Um Werbung zu laden und auszuliefern sowie Deduplizierung, Attribution und Missbrauchsbekämpfung durchzuführen, verarbeitet das Werbe-SDK (Google AdMob) Folgendes:</p>
 <ul>
   <li>Geräte- und App-Informationen: Gerätemodell, Marke, Betriebssystemversion, Bildschirmauflösung und Pixeldichte, App-Version, Sprache und Region;</li>
@@ -145,22 +156,28 @@ Sie werden nicht hochgeladen und nicht für die Werbeausrichtung verwendet. Beim
 </ul>
 <p>Wenn Sie zustimmen, darf Google die oben genannten Daten für die personalisierte Ausrichtung verwenden; wenn Sie ablehnen, wird die Werbung nicht-personalisiert ausgeliefert (siehe Abschnitt 1). Die Werbung selbst liest weder Ihre Skriptinhalte noch Ihre Koordinaten.</p>
 
-<h3>2.3 Informationen für Analyse und Absturzdiagnose (nur nach Ihrer Zustimmung erfasst)</h3>
+<h3>2.4 Informationen für Analyse und Absturzdiagnose (nur nach Ihrer Zustimmung erfasst)</h3>
 <p>Erst nachdem Sie eine Zustimmung wie in Abschnitt 1 gewählt haben (bei EWR-/UK-Nutzern: Zustimmung zur Analyse im UMP-Interface), aktiviert die App die Analyse und erfasst:</p>
 <ul>
   <li>Nutzungsinformationen: Ereignisse wie Funktionsberührungen, Seitenaufrufe, Starts und Vordergrunddauer sowie die Erfolgs-/Fehlergebniscodes von Skriptläufen; diese Nutzungsereignisse werden von Google Firebase Analytics und PostHog jeweils einmal empfangen;</li>
   <li>Diagnoseinformationen: Absturzstapel und deren Fundstellen zur Stabilitätsanalyse; Abstürze werden nur über Google Firebase Analytics übermittelt — PostHog hat keine automatische Absturzerfassung aktiviert.</li>
 </ul>
-<p>Die übermittelten Nutzungsinformationen enthalten nur Verhaltenswerte der Art „welche Schaltfläche wurde berührt, war dieser Lauf erfolgreich"; Skriptnamen, zum Eingeben vorgesehene Texte, gesammelte Bildschirminhalte oder Screenshots, Felder eines Laufberichts sowie Koordinaten sind niemals enthalten. Die Analyse verwendet eine zufällig erzeugte anonyme Kennung zur Unterscheidung von Geräten und App-Versionen (auf Ihrem Gerät gespeichert, zur ereignisübergreifenden Deduplizierung, keine IMEI / Android ID); die App hat kein Kontosystem und verknüpft keine echte Identität damit. Wenn Sie ablehnen, werden weder Firebase noch PostHog initialisiert, und keine der obigen Nutzungs- und Absturzdaten verlässt Ihr Gerät — nicht ein einziges Byte.</p>
+<p>Die übermittelten Nutzungsinformationen enthalten nur Verhaltenswerte der Art „welche Schaltfläche wurde berührt, war dieser Lauf erfolgreich". <strong>Skriptnamen, zum Eingeben vorgesehene Texte, erfasste Bildschirminhalte und Screenshots, irgendein Feld eines Ausführungsberichts sowie Koordinaten sind nicht enthalten.</strong> Die Analyse verwendet eine zufällig erzeugte anonyme Kennung zur Unterscheidung von Geräten und App-Versionen (auf Ihrem Gerät gespeichert, zur ereignisübergreifenden Deduplizierung, keine IMEI / Android ID); die App hat kein Kontosystem und verknüpft keine echte Identität damit. Wenn Sie ablehnen, werden weder Firebase noch PostHog initialisiert, und keine der obigen Nutzungs- und Absturzdaten verlässt Ihr Gerät — nicht ein einziges Byte.</p>
 
-<h2>3. Die Bedienungshilfe-Berechtigung: warum sie nötig ist und was sie nicht tut</h2>
-<p>Die App benötigt die System-Berechtigung „Bedienungshilfe-Dienst", um automatische Berührungen und Wischgesten auszuführen — die übliche Art, wie Automatisierungstools dieser Kategorie Klicks umsetzen. Zu dieser Berechtigung beachten Sie bitte:</p>
+<h3>2.5 Abonnement- und Kaufinformationen</h3>
+<p>Nur wenn Sie sich aktiv für ein Abonnement der Premium-Version entscheiden, verarbeitet Google Play Billing den Kauf. Zahlungsmittel, Kreditkarten und andere Zahlungsinformationen werden direkt von Google Play verarbeitet; die App hat keinen Zugriff darauf.
+Die von der Abrechnung zurückgegebenen Produktkennungen, der Kaufstatus, der Kaufbeleg (purchaseToken) und die Bestellinformationen werden nur auf dem Gerät gespeichert und zur Feststellung der Premium-Berechtigung verwendet. Die App hat keinen Abonnement-Server, lädt diese Informationen nicht auf einen Entwicklerserver hoch und verwendet sie nicht, um Sie zu identifizieren.
+Das Ansehen, Kündigen, Rückerstatten und Ausstellen von Rechnungen für das Abonnement erfolgt über das Google-Play-Abonnementcenter; nach einer Kündigung bleibt die Berechtigung bis zum Ende des bereits bezahlten Zeitraums gültig.</p>
+
+<h2>3. Die Bedienungshilfen-Berechtigung: warum sie nötig ist und was sie nicht tut</h2>
+<p>Die App benötigt die System-Berechtigung „Bedienungshilfen-Dienst", um automatische Berührungen und Wischgesten auszuführen — die übliche Art, wie Automatisierungstools dieser Kategorie Klicks umsetzen. Zu dieser Berechtigung beachten Sie bitte:</p>
 <ul>
   <li>Sie aktivieren sie selbst in den Systemeinstellungen und können sie dort jederzeit wieder deaktivieren; einmal deaktiviert, verliert die App sofort sämtliche Automatisierungsfähigkeit;</li>
-  <li>Die App nutzt sie ausschließlich, um<strong>die von Ihnen selbst erstellten Skripte</strong> auszuführen; sie durchsucht, protokolliert oder überträgt im Hintergrund nicht die Bildschirminhalte anderer Apps;</li>
+  <li>Die App nutzt sie ausschließlich, um <strong>die von Ihnen selbst erstellten Skripte</strong> auszuführen; sie durchsucht, protokolliert oder überträgt im Hintergrund nicht eigenmächtig die Bildschirminhalte anderer Apps. Nur wenn Sie eine Aktion „Bildschirmtext erfassen" oder „Screenshot aufnehmen" in das Skript aufnehmen, liest sie beim Ausführen dieses Schritts den aktuellen Bildschirmtext oder das aktuelle Bild; die Ergebnisse werden nur auf dem Gerät gespeichert (siehe Abschnitt 2, 2.2);</li>
   <li>Sensible Inhalte, die Sie in anderen Apps eingeben — Passwörter, Zahlungsdaten und dergleichen — erkennt, protokolliert oder überträgt die App nicht.</li>
 </ul>
-<p class="note">Empfehlung: Führen Sie keine Automatisierungsskripte auf Seiten aus, die Zahlungen, Bankgeschäfte oder Identitätsverifikation betreffen; Skriptkoordinaten werden auf dem Gerät gespeichert, achten Sie daher beim Teilen oder Sichern Ihres Telefons auf möglicherweise enthaltene Informationen.</p>
+<p class="note">Empfehlung: Führen Sie keine Automatisierungsskripte auf Seiten aus, die Zahlungen, Bankgeschäfte oder Identitätsverifikation betreffen; Skriptkoordinaten werden auf dem Gerät gespeichert, achten Sie daher beim Teilen oder Sichern Ihres Telefons auf möglicherweise enthaltene Informationen.
+Wenn Sie „Bildschirmtext erfassen" oder „Screenshot aufnehmen" in ein Skript aufnehmen, wird der während der Ausführung sichtbare Bildschirminhalt (möglicherweise einschließlich Nachrichten anderer Personen) in den lokalen Ausführungsaufzeichnungen und im Screenshot-Verzeichnis gespeichert. Verwenden Sie diese beiden Aktionen nur auf Seiten, auf denen sie tatsächlich erforderlich sind.</p>
 
 <h2>4. Liste der Drittanbieter-SDKs</h2>
 <p>Jedes Drittanbieter-SDK, das die App einbindet, ist unten aufgeführt, jeweils in einem Satz zu „wer, welche Daten, zu welchem Zweck"; die vollständige und maßgebliche Verarbeitung regelt die jeweilige offizielle Datenschutzrichtlinie des Anbieters (über den Link einsehbar).
@@ -171,14 +188,15 @@ Sie werden nicht hochgeladen und nicht für die Werbeausrichtung verwendet. Beim
   <li><strong>PostHog (PostHog Android SDK)</strong>: ein Produktanalyse-Backend, das nur nach Ihrer Zustimmung aktiviert wird; es erfasst Funktions-Nutzungsereignisse (Starts, Seitenaufrufe, Schaltflächenberührungen, Ergebniscodes von Skriptläufen u. ä. Werte), grundlegende App- und Geräteinformationen (Betriebssystem, Gerätemodell, Bildschirmparameter, Sprache und Region, Netzwerktyp), die App-Kennung und -Version sowie eine zufällig erzeugte anonyme Kennung; Skriptnamen, Koordinaten, Eingabetexte, gesammelte Inhalte und Screenshots sind nicht enthalten, und Abstürze werden nicht darüber übermittelt. Die Übermittlung erfolgt über HTTPS an <strong>PostHogs US-Cloud (https://us.i.posthog.com)</strong>; deren Server die IP-Adresse der Anfrage vorübergehend nutzt, um eine grobe Region (Land/Provinz/Stadt) abzuleiten, und sie anschließend verwirft — Ihre IP wird nicht gespeichert (in diesem Projekt ist „Discard client IP" in der PostHog-Konsole aktiviert). Die App aktiviert weder PostHogs Session-Replay noch Bildschirmaufzeichnung; bei Ablehnung weder initialisiert noch übertragend. Siehe <a href="https://posthog.com/privacy">posthog.com/privacy</a>;</li>
   <li><strong>Google User Messaging Platform (UMP)</strong>: zeigt EWR-/UK-Nutzern ein konformes Zustimmungsinterface und zeichnet Ihre Zustimmungsentscheidungen auf und übergibt sie zur Auswertung an AdMob und Firebase; verarbeitet grundlegende Geräte- und App-Informationen sowie eine ungefähre Region. Siehe <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>;</li>
   <li><strong>Google Play-Dienste (Google Play Services)</strong>: stellt zugrundeliegende Plattformfähigkeiten wie die Werbekennung (GAID) bereit, aus denen die App die Werbekennung liest. Siehe <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.</li>
+  <li><strong>Google Play-Abrechnung (Google Play Billing)</strong>: wird nur verwendet, wenn Sie ein Abonnement der Premium-Version wählen, um den Kauf bei Google Play auszulösen und die Abonnementberechtigung auf dem Gerät zu prüfen. Die App hat keinen Zugriff auf Ihre Zahlungsinformationen; der Kaufbeleg (purchaseToken) wird nur lokal zur Berechtigungsprüfung verwendet und nicht an einen Entwicklerserver hochgeladen. Siehe <a href="https://support.google.com/googleplay/answer/7018481">Google-Play-Hilfe zu Abonnements</a>.</li>
 </ul>
 
 <h2>5. Speicherung, Weitergabe und Schutz von Informationen</h2>
 <ul>
-  <li>Speicherort und -dauer: Geräte-Daten liegen im privaten Verzeichnis der App; über das Netzwerk übertragene Werbe- und Analysedaten werden von Google und PostHog gemäß deren Richtlinien verarbeitet, und die von der App an ihren Server übermittelten Daten werden höchstens 12 Monate aufbewahrt und danach gelöscht oder anonymisiert;</li>
-  <li>Übertragungssicherheit: alle Netzwerkanfragen nutzen HTTPS, und Werbe- und Analysenanfragen enthalten Ihre Skriptinhalte nicht;</li>
-  <li>Weitergabegradius: wir teilen mit den oben genannten Drittanbietern nur, soweit es für Werbung, Analyse und Fehlerbehebung nötig ist, und verkaufen Ihre personenbezogenen Daten nie; sofern gesetzlich oder durch eine zuständige Behörde verlangt, können wir Angaben bereitstellen und informieren Sie, soweit zulässig;</li>
-  <li>Grenzüberschreitende Übermittlung: Google AdMob / Firebase / UMP und PostHog können eine Datenübermittlung ins Ausland beinhalten (z. B. an Googles globale Server oder PostHogs US-Cloud-Server); wir stützen diese Übermittlung auf dieses Dokument und die Standardvertragsklauseln (SCC) der jeweiligen Drittanbieter sowie sonstige Compliance-Mechanismen.</li>
+  <li>Speicherort und -dauer: Gerätedaten (Skripte, einzugebende Texte, Erfassungsergebnisse, Screenshots und Ausführungsberichte) liegen im privaten Verzeichnis der App; Ausführungsberichte werden nur für die letzten 100 Läufe und Screenshots nur für die letzten 50 Aufnahmen aufbewahrt. Über das Netzwerk übertragene Werbe- und Analysedaten werden von Google und PostHog gemäß deren Richtlinien verarbeitet; die von der App an ihren Server übermittelten Daten werden höchstens 12 Monate aufbewahrt und danach gelöscht oder anonymisiert;</li>
+  <li>Übertragungssicherheit: alle Netzwerkanfragen nutzen HTTPS, und Werbe- und Analysenanfragen enthalten weder Ihre Skriptinhalte noch Ihre Erfassungsergebnisse;</li>
+  <li>Weitergabeumfang: wir teilen mit den oben genannten Drittanbietern nur, soweit es für Werbung, Analyse, Fehlerbehebung und Abonnementabrechnung (Google Play Billing) nötig ist, und verkaufen Ihre personenbezogenen Daten nie; sofern gesetzlich oder durch eine zuständige Behörde verlangt, können wir Angaben bereitstellen und informieren Sie, soweit zulässig;</li>
+  <li>Grenzüberschreitende Übermittlung: Google AdMob / Firebase / UMP / Google Play Billing und PostHog können eine Datenübermittlung ins Ausland beinhalten (z. B. an Googles globale Server oder PostHogs US-Cloud-Server); wir stützen diese Übermittlung auf dieses Dokument und die Standardvertragsklauseln (SCC) der jeweiligen Drittanbieter sowie sonstige Compliance-Mechanismen.</li>
 </ul>
 
 <h2>6. Ihre Kontrolle und Rechte</h2>
@@ -187,8 +205,10 @@ Sie werden nicht hochgeladen und nicht für die Werbeausrichtung verwendet. Beim
   <li>Zustimmungsentscheidung: auf dem letzten Onboarding-Bildschirm über das Kontrollkästchen; EWR-/UK-Nutzer können ihre Wahl im Google-Zustimmungsinterface (UMP) treffen und jederzeit ändern;</li>
   <li>Personalisierte Werbung deaktivieren: die Geräte-Werbekennung (GAID) in den Systemeinstellungen zurücksetzen oder deaktivieren — Sie sehen weiterhin Werbung, nur nicht mehr interessiertensbasiert ausgerichtet;</li>
   <li>Analyse beenden: lehnen Sie die Zustimmung ab, oder löschen Sie die App-Daten und wählen erneut „Ablehnen", um die Analyse (Firebase und PostHog) zu deaktivieren;</li>
+  <li>Abonnement verwalten: im Google-Play-Abonnementcenter können Sie das Abonnement ansehen, kündigen oder ändern; Rückerstattungen und Rechnungen werden ebenfalls von Google Play abgewickelt;</li>
   <li>Netzwerk untersagen: untersagen Sie der App in der System-„App-Verwaltung" die Netzwerknutzung — Werbung kann dann nicht laden und Laufzeitdaten nicht übertragen werden, Ihre Skripte und deren Ausführung auf dem Gerät bleiben aber unberührt;</li>
-  <li>Geräte-Daten löschen: einzelne Skripte in der App löschen oder über „Einstellungen → Apps → Speicher → Daten löschen" alles auf einmal zurücksetzen; auch die Deinstallation löscht sie.</li>
+  <li>Gerätedaten löschen: löschen Sie einzelne Skripte in der App, einzelne Läufe oder sämtliche Aufzeichnungen unter „Ausführungsberichte" oder alle Daten auf einmal über „Einstellungen → Apps → Speicher → Daten löschen"; auch die Deinstallation löscht sie;</li>
+  <li>Export und Teilen: Ausführungsaufzeichnungen können von Ihnen aktiv als Tabellendatei exportiert werden (im Systemverzeichnis „Downloads"); die App sendet diese Inhalte nicht an Dritte.</li>
 </ul>
 <p>DSGVO-Betroffenenrechte (für Nutzer im EWR): Sie haben das Recht auf Auskunft, Berichtigung und Löschung Ihrer personenbezogenen Daten, auf Einschränkung oder Widerspruch der Verarbeitung, auf Datenübertragbarkeit und darauf, Ihre Zustimmung jederzeit zu widerrufen (der Widerruf beeinflusst nicht die vor dem Widerruf vorgenommene Verarbeitung),
 sowie das Recht, Beschwerde bei der Datenschutz-Aufsichtsbehörde Ihres Mitgliedstaats des gewöhnlichen Aufenthalts zu erheben. Um diese Rechte auszuüben oder Ihre Zustimmung zu widerrufen, senden Sie eine E-Mail an <a href="mailto:wallehu99@gmail.com">wallehu99@gmail.com</a> und geben Sie die App-Version an (siehe „Einstellungen → Version").</p>
@@ -207,12 +227,12 @@ sowie das Recht, Beschwerde bei der Datenschutz-Aufsichtsbehörde Ihres Mitglied
 <p class="meta">Datum des Inkrafttretens: November 2026｜Produkt: Auto Touch</p>
 
 <p>Indem Sie beim ersten Start im Onboarding auf „Loslegen" tippen, bestätigen Sie, dass Sie diese Bedingungen gelesen und akzeptiert haben; Sie können die Nutzung jederzeit einstellen und die App deinstallieren. Die App ist ein Tool für die Automatisierung der Bildschirmbedienung auf dem Gerät,
-arbeitet nach dem Modell „kostenlos + Finanzierung über Werbung" und benötigt eine Netzwerkverbindung, um diese Fähigkeiten vollständig bereitzustellen.</p>
+arbeitet nach dem Modell „kostenlos + Werbung + optionales Abonnement" und benötigt eine Netzwerkverbindung, um diese Fähigkeiten vollständig bereitzustellen.</p>
 
 <h2>1. Was wir bereitstellen</h2>
-<p>Die App bietet Folgendes: auf Ihrem Telefon zeichnet sie eine Reihe von Operationsskripten auf und speichert sie (Berührung nach Koordinate, Berührung nach Bedienelement-Text, Wischen, Home-Taste, Zurück-Taste) und führt sie automatisch in der von Ihnen angeordneten Reihenfolge und mit den von Ihnen festgelegten Verzögerungen aus.
-Die App führt keine von Ihnen nicht angeordnete Aktion aus und bietet keine Inhalte, Transaktionen oder verwalteten Dienste in Ihrem Namen an.</p>
-<p>Alle Funktionen der App sind kostenlos; es gibt keine Gebühren, keine Abos und keine kostenpflichtigen Freischaltungen. Wenn Sie im App-Inneren Einstiege sehen, die „Skripte gegen Bezahlung freischalten" oder „Ausführung beschleunigen" versprechen, handelt es sich um irreführende Werbeinhalte — vertrauen Sie ihnen bitte nicht.</p>
+<p>Die App bietet Folgendes: auf Ihrem Telefon zeichnet sie eine Reihe von Operationsskripten auf und speichert sie (Berührung nach Koordinate, Berührung nach Bedienelement-Text, Wischen, Home-Taste, Zurück-Taste, Texteingabe, Bildschirmtext erfassen und Screenshot aufnehmen) und führt sie automatisch in der von Ihnen angeordneten Reihenfolge und mit den von Ihnen festgelegten Verzögerungen aus.
+Dabei erstellt sie Ausführungsberichte, die Sie ansehen und exportieren können. Die App führt keine von Ihnen nicht angeordnete Aktion aus und bietet keine Inhalte, Transaktionen oder verwaltete Dienste in Ihrem Namen an.</p>
+<p>Die Kernfunktionen der App sind kostenlos. Ohne Abonnement steht zunächst 1 Skriptplatz zur Verfügung, der über Belohnungsvideos auf dem Startbildschirm schrittweise erweitert werden kann. Außerdem gibt es ein <strong>optionales</strong> automatisch verlängertes Abonnement (Premium-Version), das die App-Werbung entfernt und die Anzahl der Skriptplätze unbegrenzt macht. Das Abonnement ist freiwillig; auch ohne Abonnement bleiben die lokalen Kernfunktionen der App nutzbar. Die Einzelheiten finden Sie unter „3. Abonnement und automatische Verlängerung". Wenn Werbung innerhalb der App „Skripte gegen Bezahlung freischalten" oder „Ausführung beschleunigen" verspricht, ist das irreführender Werbeinhalt und hat mit dem offiziellen Abonnement der App nichts zu tun; bitte glauben Sie daran nicht.</p>
 
 <h2>2. Netzwerk und Werbung</h2>
 <ul>
@@ -220,40 +240,51 @@ Die App führt keine von Ihnen nicht angeordnete Aktion aus und bietet keine Inh
   <li>Werbung wird angezeigt, unabhängig davon, ob Sie der Personalisierung zustimmen: bei Zustimmung personalisierte Werbung und aktive Analyse, bei Ablehnung nur nicht-personalisierte Werbung und ausbleibende Analyse. Der Datenumfang ist in der Datenschutzrichtlinie auf dieser Seite beschrieben;</li>
   <li>Das Laden von Werbung erfordert eine Netzwerkverbindung; eine Ablehnung schaltet die Werbung nicht aus und beeinträchtigt die Nutzung Ihrer Skripte auf dem Gerät nicht;</li>
   <li>Inhalt, Verfügbarkeit und Bedingungen von Drittanbieter-Werbe- und -Analysediensten liegen in der Verantwortung dieses Drittanbieters; jede Transaktion oder Streitigkeit zwischen Ihnen und ihnen steht in keinem Zusammenhang mit der App;</li>
-  <li>Klicken Sie keine irreführende Werbung an, um zu zahlen oder herunterzuladen — die App besitzt keinerlei solche kostenpflichtige Freischaltmechanik.</li>
+  <li>Klicken Sie keine irreführende Werbung an, um zu zahlen oder herunterzuladen. Die einzige offizielle kostenpflichtige Möglichkeit der App ist das oben genannte optionale Abonnement, das ausschließlich über Google Play abgeschlossen wird; darüber hinaus gibt es keinen Mechanismus zum kostenpflichtigen Freischalten.</li>
 </ul>
 
-<h2>3. Zulässige Nutzung</h2>
+<h2>3. Abonnement und automatische Verlängerung</h2>
+<ul>
+  <li>Die App bietet ein optionales automatisch verlängertes Abonnement (Premium-Version) als monatliches oder jährliches Abonnement an. Es entfernt die Werbung in der App und hebt die Begrenzung der Skriptplätze auf; ohne Abonnement bleiben die lokalen Kernfunktionen der App normal nutzbar;</li>
+  <li>Preis, Abrechnungszeitraum und ob eine kostenlose Testphase enthalten ist, richten sich nach der Google-Play-Abrechnungsseite. Das Abonnement verlängert sich automatisch, bis Sie es kündigen;</li>
+  <li>Kauf, Zahlung, Steuern, Rechnungen, Rückerstattungen und Kündigung werden vollständig von <strong>Google Play</strong> abgewickelt; die App erfasst, empfängt oder speichert keine Kreditkarten- oder sonstigen Zahlungsinformationen von Ihnen;</li>
+  <li>Der von der Google-Play-Abrechnung zurückgegebene Kaufbeleg (purchaseToken) und die Bestellinformationen werden ausschließlich <strong>auf dem Gerät</strong> zur Prüfung Ihrer Abonnementberechtigung verwendet. Sie werden nicht an einen Entwicklerserver hochgeladen (die App hat keinen Abonnement-Server) und nicht zur Identifizierung Ihrer Person verwendet;</li>
+  <li>Sie können das Abonnement im Google-Play-Abonnementcenter jederzeit ansehen, verwalten oder kündigen und die Zahlungsmethode ändern. Nach einer Kündigung bleibt die Berechtigung bis zum Ende des bereits bezahlten Zeitraums gültig;</li>
+  <li>Falls das gewählte Angebot eine kostenlose Testphase enthält, wird nach deren Ende automatisch für den jeweiligen Zeitraum abgerechnet, sofern Sie nicht vorher kündigen.</li>
+</ul>
+
+<h2>4. Zulässige Nutzung</h2>
 <p>Sie sollten die App innerhalb der Grenzen des Gesetzes nutzen und die Folgen Ihrer Nutzung selbst tragen. Sie verpflichten sich, die App nicht zu verwenden für:</p>
 <ul>
   <li>Störungen der normalen Ordnung anderer Produkte, etwa Schnappen von Tickets/Waren, Scheinregistrierungen, massenhaftes Liken oder Folgen oder Cheat-Tools;</li>
   <li>Belästigung anderer, massenhaftes Senden irrelevanter Nachrichten oder Verletzung der Rechte anderer;</li>
   <li>Umgehung der Sicherheitsprüfungen anderer Apps oder Zugriff auf deren durch die Bedingungen verbotene Daten oder Funktionen;</li>
   <li>bösartiges Aushöhlen der Werbeeinnahmen der App durch skriptgesteuerte gefälschte Klicks oder Impressions;</li>
+  <li>Erfassen oder Aufbewahren personenbezogener Daten anderer Personen (z. B. Chatverläufe oder Ausweisinhalte) mithilfe von Erfassungsaktionen oder Ausführungsberichten und deren Weitergabe;</li>
   <li>Cracken, Rückentwickeln oder Weiterverbreiten der App oder Entfernen oder Verändern ihrer Kennzeichnung und Werbeanzeige.</li>
 </ul>
 <p class="note">Die Nutzungsbedingungen der meisten Apps untersagen Automatisierungsskripte und externe Tools. Prüfen Sie vor der Nutzung der App zunächst, ob die Ziel-App automatisierte Bedienung gestattet; andernfalls tragen Sie die daraus folgenden Konsequenzen wie Kontorisiken oder Datenverlust selbst.</p>
 
-<h2>4. Risiken und Freizeichnung</h2>
+<h2>5. Risiken und Freizeichnung</h2>
 <ul>
-  <li>Die App ist vom System-„Bedienungshilfe-Dienst" abhängig, den Sie selbst in den Systemeinstellungen aktivieren; schalten Sie die Berechtigung aus, stoppt sämtliche Fähigkeit;</li>
+  <li>Die App ist vom System-„Bedienungshilfen-Dienst" abhängig, den Sie selbst in den Systemeinstellungen aktivieren; schalten Sie die Berechtigung aus, stoppt sämtliche Fähigkeit;</li>
   <li>Skripte laufen nach Koordinate und Text, daher können ein UI-Redesign, ein überlagerndes Pop-up oder eine Auflösungsänderung zu einem Fehlertipp führen. Führen Sie sie nicht auf unumkehrbaren Seiten wie Zahlung, Geldüberweisung oder Datenlöschung aus;</li>
   <li>Langes automatisiertes Ausführen kann die Risiko-/Missbrauchskontrollen des Systems oder anderer Apps auslösen; wir empfehlen, zuerst mit einer kleinen Schleifenzahl zu validieren;</li>
   <li>Die App benötigt eine Netzwerkverbindung, und das Ausführen über mobile Daten kann Datenverkehrsgebühren verursachen, die Sie tragen;</li>
   <li>Die App wird „wie besehen" bereitgestellt, ohne ausdrückliche oder stillschweigende Garantie für Verfügbarkeit oder Genauigkeit und ohne Haftung für mittelbare Verluste.</li>
 </ul>
 
-<h2>5. Daten und Sicherung</h2>
-<p>Die von Ihnen erstellten Skripte werden nur auf dem Gerät gespeichert und gehören Ihnen. Die App hat keine Sicherungspflicht: Gerätewechsel, Löschen der Daten oder Deinstallieren der App verlieren alle Skripte. Wie Skriptdaten verarbeitet werden (einschließlich dessen, was ggf. für Werbung und Analyse übermittelt wird) ist in der Datenschutzrichtlinie auf dieser Seite beschrieben.</p>
+<h2>6. Daten und Sicherung</h2>
+<p>Die von Ihnen erstellten Skripte, eingegebenen Texte, erfassten Inhalte und Ausführungsberichte werden nur auf dem Gerät gespeichert und gehören Ihnen. Die App hat keine Sicherungspflicht: Bei Gerätewechsel, Datenlöschung oder Deinstallation gehen alle Skripte und Aufzeichnungen verloren (Ausführungsberichte werden nur für die letzten 100 Läufe und Screenshots nur für die letzten 50 Aufnahmen aufbewahrt; Überschüssiges wird automatisch gelöscht). Wenn Sie Daten behalten möchten, speichern Sie sie selbst mit der Exportfunktion der App. Die Verarbeitung der Daten (einschließlich der Frage, welche Informationen ggf. für Werbung und Analyse übermittelt werden) ist in der Datenschutzrichtlinie auf dieser Seite beschrieben.</p>
 
-<h2>6. Geistiges Eigentum</h2>
+<h2>7. Geistiges Eigentum</h2>
 <p>Die Rechte am Programm der App, ihrem Design und den sonstigen Materialien außer den Nutzerninhalten stehen dem Entwickler bzw. den jeweiligen Rechteinhabern zu. Die Rechte an den Skriptinhalten, die Sie mit der App erstellen, stehen Ihnen oder den ursprünglichen Rechteinhabern zu.</p>
 
-<h2>7. Änderungen und Beendigung dieser Bedingungen</h2>
+<h2>8. Änderungen und Beendigung dieser Bedingungen</h2>
 <p>Wir können diese Bedingungen aufgrund von Funktionsänderungen, Änderungen des Geschäftsmodells oder rechtlichen Anforderungen aktualisieren; die aktualisierten Bedingungen treten mit Veröffentlichung auf dieser Seite in Kraft, und wesentliche Änderungen werden in der App deutlich angekündigt. Wenn Sie mit den Änderungen nicht einverstanden sind, stellen Sie die Nutzung bitte ein und deinstallieren die App.
 Sie können die Nutzung jederzeit einstellen; die Klauseln über Nutzungsbeschränkungen, Freizeichnung und geistiges Eigentum bleiben nach Beendigung dieser Bedingungen wirksam.</p>
 
-<h2>8. Kontakt</h2>
+<h2>9. Kontakt</h2>
 <p>Bei Fragen zu diesen Bedingungen senden Sie eine E-Mail an den Entwickler unter <a href="mailto:wallehu99@gmail.com">wallehu99@gmail.com</a> und geben Sie die App-Version an (siehe „Einstellungen → Version").</p>
 
 </body>

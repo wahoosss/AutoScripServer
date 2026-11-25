@@ -6,19 +6,20 @@
 
     Maintenance rule:
     - Compliance baseline: distributed via Google Play; privacy compliance follows Google Play policies + GDPR (EEA/UK);
-    - this app is a free, ad-financed, networked tool; ads and diagnostics are stated in the present tense, third-party
-      SDKs are disclosed on this page;
+    - this app is a free, ad-supported networked tool with optional auto-renewing subscriptions; ads, subscription purchases
+      through Google Play, on-device entitlement validation (no subscription backend) and diagnostics are stated in the
+      present tense, and third-party SDKs are disclosed on this page;
     - consent model (must match the code): the last onboarding screen shows this document with a pre-checked box; the user
       actively tapping "Começar" = consent, unchecking = decline. Declining still shows non-personalized ads but keeps
       Firebase analytics off and every on-device feature working. EEA/UK users additionally choose via Google UMP, and
       that choice prevails;
-    - index_zh.html (Chinese) is the AUTHORITATIVE wording; this file mirrors it section by section — when the Chinese
-      changes, update ALL language copies in the same commit, never one file;
-    - whenever a new data processor (ad / analytics / consent-management SDK) is integrated, add its name, data scope and
+    - index_zh.html (Chinese) is the AUTHORITATIVE wording; this file mirrors its current approved version section by section;
+    - whenever a new data processor (ad / analytics / consent-management / billing SDK) is integrated, add its name, data scope and
       official privacy link here (and in every copy) BEFORE deploying;
     - verified SDK links (do not fabricate): https://policies.google.com/privacy,
       https://policies.google.com/technologies/ads, https://firebase.google.com/support/privacy,
-      https://posthog.com/privacy (WebFetch-checked Nov 2026, not 404)
+      https://posthog.com/privacy, https://support.google.com/googleplay/answer/7018481
+      (WebFetch-checked Nov 2026, not 404)
       (https://firebase.google.com/policies is 404, do not use);
     - style: use <strong> only for genuine key promises; privacy section order is fixed as
       "0 at-a-glance → 1 consent → 2 collection → 3 accessibility → 4 third-party SDKs → 5 storage/sharing →
@@ -104,7 +105,7 @@
 <h2 class="doc-title" id="privacy">Política de Privacidade</h2>
 <p class="meta">Data de entrada em vigor: novembro de 2026 | Produto: Auto Touch</p>
 
-<p>O App é uma ferramenta que reproduz, no seu próprio telefone, os scripts de automação de tela que você mesmo cria. Ele opera no modelo "gratuito + anúncios",
+<p>O App é uma ferramenta que reproduz, no seu próprio telefone, os scripts de automação de tela que você mesmo cria. Ele opera no modelo "gratuito + anúncios + assinatura opcional com renovação automática",
 por isso se conecta à rede para carregar anúncios e, após o seu consentimento, envia as estatísticas de execução e as informações de falha necessárias. É distribuído
 pelo Google Play, e a sua conformidade de privacidade segue as políticas do Google Play e o Regulamento Geral sobre a Proteção de Dados da UE (RGPD). Primeiro um resumo, depois os detalhes.</p>
 
@@ -113,8 +114,10 @@ pelo Google Play, e a sua conformidade de privacidade segue as políticas do Goo
   <ul>
     <li>Os scripts que você cria (posições de toque, coordenadas, texto, durações, contagem de repetições, nomes de script) são<strong>armazenados apenas no dispositivo</strong>, nunca enviados e nunca usados como base para segmentação de anúncios.</li>
     <li>O App mantém-se gratuito por meio dos anúncios do Google AdMob, que usam informações do dispositivo, da rede e do identificador de publicidade (GAID).</li>
-    <li>No primeiro início você pode consentir ou recusar: consentir = anúncios personalizados + análise ativa; recusar = apenas anúncios não personalizados, análise desativada. <strong>Em ambos os casos, todos os recursos do dispositivo continuam funcionando.</strong></li>
+    <li>O App oferece uma assinatura opcional com renovação automática (versão premium). <strong>A compra e o pagamento são processados integralmente pelo Google Play; o App não coleta, não recebe nem armazena nenhuma informação de pagamento</strong>. A credencial de compra (purchaseToken) e as informações do pedido devolvidas pelo processo de compra do Google Play ficam salvas apenas no seu dispositivo para verificar os benefícios da assinatura; não são enviadas ao servidor do desenvolvedor (o App não tem servidor de assinaturas) nem usadas para identificar você. Cancelamento, reembolsos e faturas também são tratados no Google Play.</li>
+    <li>No primeiro início você pode consentir ou recusar: consentir = anúncios personalizados + análise ativa; recusar = apenas anúncios não personalizados, análise desativada. <strong>Em ambos os casos, todos os recursos locais do App continuam funcionando.</strong></li>
     <li>Não coletamos seus contatos, SMS, histórico de chamadas, fotos nem localização precisa, e não lemos senhas nem dados de pagamento que você digita em outros apps.</li>
+    <li>Os textos preparados para entrada nas ações de entrada, o texto da tela e as capturas obtidos pelas ações de captura, e os relatórios de execução (com horário, posição e conteúdo de cada etapa) <strong>também ficam apenas no dispositivo</strong> e <strong>não são enviados em nenhum byte</strong>; exportar a tabela e limpar os registros exigem uma ação sua.</li>
   </ul>
 </div>
 
@@ -136,7 +139,16 @@ decide diretamente se os anúncios são personalizados e se a análise é ativad
 <p>As posições de toque/deslizamento, coordenadas, durações, atrasos e contagem de repetições que você marca na janela flutuante, bem como os nomes e descrições de script que você mesmo preenche, são gravados no diretório privado do App no seu dispositivo.
 Não são enviados nem usados como base para segmentação de anúncios. A desinstalação do App os exclui.</p>
 
-<h3>2.2 Informações usadas na veiculação de anúncios (ocorrem quer você consinta ou não a personalização)</h3>
+<h3>2.2 Conteúdo de entrada, resultados de captura e relatórios de execução: também apenas no dispositivo</h3>
+<p>O App oferece ainda três recursos opcionais de programação. Todo o conteúdo que eles geram é gravado no diretório privado do App no seu dispositivo e <strong>não é enviado nem entra no fluxo de análise ou de relato de falhas</strong>:</p>
+<ul>
+  <li><strong>Ações de entrada</strong>: os textos que você prepara para digitar, linha a linha, nos scripts (e a ordem em que são usados) ficam salvos no dispositivo junto com o script;</li>
+  <li><strong>Ações de captura</strong>: somente quando você inclui uma ação de captura em um script e a execução chega a essa etapa, o App lê o texto dos controles da tela atual ou captura a imagem da tela atual. O texto capturado é gravado no registro de execução local, e as imagens são salvas no subdiretório <code>screenshots</code> do diretório privado do App, <strong>não na galeria do sistema</strong>, e não podem ser lidas por outros apps do seu telefone. São mantidas no máximo as 50 capturas mais recentes, com cerca de 20 MB no total; ao ultrapassar esse limite, as mais antigas são excluídas automaticamente.</li>
+  <li><strong>Relatórios de execução</strong>: registram, em cada execução, o horário, o nome da ação, a posição de toque e o conteúdo digitado ou capturado de cada etapa, para você revisar o processo depois. Apenas as 100 execuções mais recentes são mantidas, e você pode visualizá-las, excluir uma execução ou limpar todos os registros dentro do App.</li>
+</ul>
+<p>A tabela CSV só é gerada quando você toca expressamente em "Exportar" e é gravada no diretório "Downloads" do sistema; depois, você decide como salvá-la e compartilhá-la. Excluir relatórios, limpar registros, desinstalar o App ou limpar seus dados também exclui todo o conteúdo acima.</p>
+
+<h3>2.3 Informações usadas na veiculação de anúncios (ocorrem quer você consinta ou não a personalização)</h3>
 <p>Para carregar e veicular anúncios e realizar deduplicação, atribuição e prevenção de fraudes, o SDK de publicidade (Google AdMob) trata o seguinte:</p>
 <ul>
   <li>Informações do dispositivo e do app: modelo, marca, versão do sistema, resolução e densidade de pixels da tela, versão do app, idioma e região;</li>
@@ -145,7 +157,7 @@ Não são enviados nem usados como base para segmentação de anúncios. A desin
 </ul>
 <p>Quando você consente, o Google pode usar os dados acima para segmentação personalizada; quando recusa, os anúncios são veiculados de forma não personalizada (ver seção 1). O conteúdo dos anúncios não lê o conteúdo nem as coordenadas dos seus scripts.</p>
 
-<h3>2.3 Informações usadas para análise e diagnóstico de falhas (coletadas somente após o seu consentimento)</h3>
+<h3>2.4 Informações usadas para análise e diagnóstico de falhas (coletadas somente após o seu consentimento)</h3>
 <p>Somente depois de você fazer a escolha de consentimento conforme a seção 1 (para usuários do EEA/UK, consentir a análise na interface UMP) é que o App ativa a análise, que então coleta:</p>
 <ul>
   <li>Informações de uso: eventos como toques em recursos, visualizações de tela, inicializações e duração em primeiro plano, e os códigos de resultado de sucesso/falha das execuções de script; esses eventos de uso são recebidos tanto pelo Google Firebase Analytics quanto pelo PostHog, uma cópia cada;</li>
@@ -153,14 +165,20 @@ Não são enviados nem usados como base para segmentação de anúncios. A desin
 </ul>
 <p>As informações de uso relatadas contêm apenas valores comportamentais do tipo "qual botão foi tocado, esta execução deu certo"; nunca incluem nomes de script, textos preparados para entrada, conteúdo de tela ou capturas de tela coletados, qualquer campo de um relatório de execução, nem coordenadas. A análise usa um identificador anônimo gerado aleatoriamente para distinguir dispositivos e versões do app (armazenado no seu dispositivo, usado para deduplicar eventos entre sessões, não é IMEI / Android ID); o App não tem sistema de contas e nunca vincula qualquer identidade real a ele. Se você recusar, nem o Firebase nem o PostHog são inicializados, e nenhum dado de uso nem de falha acima sai do seu dispositivo — nem um único byte.</p>
 
+<h3>2.5 Assinatura e informações de compra</h3>
+<p>Somente quando você escolhe assinar a versão premium, o Google Play Billing processa a compra. O Google Play trata diretamente a forma de pagamento, o cartão bancário e as demais informações de pagamento; o App não tem acesso a elas.
+O identificador do produto, o status da compra, a credencial de compra (purchaseToken) e as informações do pedido devolvidos pelo processamento ficam salvos apenas no dispositivo para determinar os benefícios da versão premium. O App não tem servidor de assinaturas, não envia essas informações ao servidor do desenvolvedor nem as usa para identificar você.
+A consulta, o cancelamento, os reembolsos e as faturas da assinatura são tratados na central de assinaturas do Google Play; após o cancelamento, os benefícios continuam válidos até o fim do período pago atual.</p>
+
 <h2>3. A permissão de acessibilidade: por que é necessária e o que ela não faz</h2>
 <p>O App precisa da permissão de "Serviço de Acessibilidade" do sistema para realizar toques e deslizamentos automáticos — o modo comum como ferramentas de automação desse tipo implementam cliques. Sobre essa permissão, observe:</p>
 <ul>
   <li>Você a ativa por conta própria nas configurações do sistema e pode desativá-la no mesmo local a qualquer momento; ao desativá-la, o App perde imediatamente toda a capacidade de automação;</li>
-  <li>O App a usa somente para executar<strong>os scripts que você mesmo criou</strong>; ele não percorre, registra nem envia, em segundo plano, o conteúdo de tela de outros apps;</li>
+  <li>O App a usa somente para executar<strong>os scripts que você mesmo criou</strong>; ele não percorre, registra nem envia, em segundo plano, o conteúdo de tela de outros apps. Somente quando você inclui ações de "capturar texto da tela" ou "tirar uma captura" e a execução chega à etapa correspondente, ele lê o texto ou a imagem da tela atual, e o resultado é gravado apenas no dispositivo (ver 2.2);</li>
   <li>Conteúdos sensíveis que você digita em outros apps — senhas, dados de pagamento e similares — não são reconhecidos, registrados nem enviados pelo App.</li>
 </ul>
-<p class="note">Recomendação: não execute scripts de automação em páginas envolvendo pagamento, banco ou verificação de identidade; as coordenadas dos scripts ficam salvas no dispositivo, então, ao compartilhar ou fazer backup do telefone, atenção às informações que elas podem conter.</p>
+<p class="note">Recomendação: não execute scripts de automação em páginas envolvendo pagamento, banco ou verificação de identidade; as coordenadas dos scripts ficam salvas no dispositivo, então, ao compartilhar ou fazer backup do telefone, atenção às informações que elas podem conter.
+Se o script incluir ações de "capturar texto da tela" ou "tirar uma captura", o conteúdo da tela visto durante a execução (que pode incluir mensagens enviadas por outras pessoas) será salvo nos registros de execução e no diretório de capturas do dispositivo; use essas ações apenas nas páginas em que forem realmente necessárias.</p>
 
 <h2>4. Lista de SDKs de terceiros</h2>
 <p>Todos os SDKs de terceiros que o App integra estão listados abaixo, cada um em uma frase dizendo "quem é, que dados trata e para quê"; o tratamento completo e vigente é regido pela política de privacidade oficial de cada provedor (abra o link para ver).
@@ -171,14 +189,15 @@ Não são enviados nem usados como base para segmentação de anúncios. A desin
   <li><strong>PostHog (PostHog Android SDK)</strong>: um backend de análise de produto ativado somente após o seu consentimento; coleta eventos de uso de recursos (inicializações, visualizações de tela, toques em botões, códigos de resultado das execuções de script e valores similares), informações básicas do app e do dispositivo (sistema operacional, modelo do dispositivo, parâmetros de tela, idioma e região, tipo de rede), o identificador e a versão do app, e um identificador anônimo gerado aleatoriamente; não inclui nomes de script, coordenadas, textos de entrada, conteúdo coletado nem capturas de tela, e as falhas não são relatadas por ele. Os relatórios vão por HTTPS para <strong>a nuvem dos EUA do PostHog (https://us.i.posthog.com)</strong>; o servidor usa temporariamente o endereço IP da requisição para derivar uma região aproximada (país/estado/cidade) e o descarta em seguida, sem reter o seu IP (este projeto ativou "Discard client IP" no console do PostHog). O App não ativa a reprodução de sessão nem a gravação de tela do PostHog; não é inicializado nem envia dados se você recusar. Ver <a href="https://posthog.com/privacy">posthog.com/privacy</a>;</li>
   <li><strong>Google User Messaging Platform (UMP)</strong>: exibe aos usuários do EEA/UK uma interface de consentimento em conformidade, registra e transmite as suas escolhas de consentimento para que o AdMob e o Firebase as leiam; trata dados básicos do dispositivo e do app e a região aproximada. Ver <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>;</li>
   <li><strong>Google Play Services (Serviços do Google Play)</strong>: fornece capacidades de plataforma subjacentes, como o identificador de publicidade (GAID), do qual o App lê o identificador. Ver <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.</li>
+  <li><strong>Google Play Faturamento (Google Play Billing)</strong>: somente quando você escolhe assinar a versão premium, inicia a compra no Google Play e verifica no dispositivo os benefícios da assinatura; o App não tem acesso às suas informações de pagamento, e a credencial de compra (purchaseToken) é usada apenas localmente para determinar os benefícios, sem envio ao servidor do desenvolvedor. Consulte <a href="https://support.google.com/googleplay/answer/7018481">Ajuda de assinaturas do Google Play</a>.</li>
 </ul>
 
 <h2>5. Armazenamento, compartilhamento e proteção de informações</h2>
 <ul>
-  <li>Onde e por quanto tempo: os dados do dispositivo ficam no diretório privado do App; os dados de anúncios e de análise enviados pela rede são tratados pelo Google e pelo PostHog conforme suas respectivas políticas, e os dados que o App envia ao seu servidor são mantidos por no máximo 12 meses, sendo depois excluídos ou anonimizados;</li>
-  <li>Segurança na transmissão: todas as requisições de rede usam HTTPS, e as requisições de anúncios e de análise não transportam o conteúdo dos seus scripts;</li>
-  <li>Escopo do compartilhamento: compartilhamos com os terceiros acima apenas o necessário para fornecer anúncios, análise e solução de problemas, e nunca vendemos suas informações pessoais; quando exigido por lei ou por autoridade competente, podemos fornecê-las e o notificaremos dentro do permitido;</li>
-  <li>Transferência internacional: Google AdMob / Firebase / UMP e o PostHog podem envolver transferência de dados para o exterior (por exemplo, para os servidores globais do Google ou para os servidores da nuvem dos EUA do PostHog); baseamo-nos neste documento e nas Cláusulas Contratuais Padrão (SCC) dos respectivos terceiros e em outros mecanismos de conformidade como fundamento da transferência.</li>
+  <li>Onde e por quanto tempo: os dados do dispositivo (scripts, textos de entrada, resultados de captura, capturas de tela e relatórios de execução) ficam no diretório privado do App; os relatórios mantêm apenas as 100 execuções mais recentes e as capturas apenas as 50 imagens mais recentes. Os dados de anúncios e de análise enviados pela rede são tratados pelo Google e pelo PostHog conforme suas respectivas políticas, e os dados que o App envia aos seus servidores são mantidos por no máximo 12 meses, sendo depois excluídos ou anonimizados;</li>
+  <li>Segurança na transmissão: todas as requisições de rede usam HTTPS, e as requisições de anúncios e de análise não transportam o conteúdo dos seus scripts nem os resultados de captura;</li>
+  <li>Escopo do compartilhamento: compartilhamos com os terceiros acima apenas o necessário para fornecer anúncios, análise, solução de problemas e processamento de assinaturas, e nunca vendemos suas informações pessoais; quando exigido por lei ou por autoridade competente, podemos fornecê-las e o notificaremos dentro do permitido;</li>
+  <li>Transferência internacional: Google AdMob / Firebase / UMP / Google Play Faturamento e o PostHog podem envolver transferência de dados para o exterior (por exemplo, para os servidores globais do Google ou para os servidores da nuvem dos EUA do PostHog); baseamo-nos neste documento e nas Cláusulas Contratuais Padrão (SCC) dos respectivos terceiros e em outros mecanismos de conformidade como fundamento da transferência.</li>
 </ul>
 
 <h2>6. Seus controles e direitos</h2>
@@ -187,8 +206,10 @@ Não são enviados nem usados como base para segmentação de anúncios. A desin
   <li>Escolha de consentimento: na última tela da apresentação inicial, pela caixa de seleção; usuários do EEA/UK podem fazer e alterar a escolha na interface de consentimento do Google (UMP);</li>
   <li>Desativar anúncios personalizados: redefina ou desative o identificador de publicidade do dispositivo (GAID) nas configurações do sistema — você continuará vendo anúncios, apenas não mais segmentados por interesses;</li>
   <li>Interromper a análise: recuse o consentimento, ou limpe os dados do app e escolha "recusar" novamente, para desativar a análise (Firebase e PostHog);</li>
+  <li>Gerenciar a assinatura: consulte, altere ou cancele sua assinatura na central de assinaturas do Google Play; o Google Play também trata reembolsos e faturas;</li>
   <li>Bloquear a rede: proíba o acesso de rede do App no "Gerenciamento de apps" do sistema — os anúncios não conseguirão carregar e os dados de execução não serão enviados, mas seus scripts e a execução no dispositivo não são afetados;</li>
-  <li>Excluir dados do dispositivo: exclua scripts individuais dentro do App, ou use "Configurações → Apps → Armazenamento → Limpar dados" para apagar tudo de uma vez; a desinstalação do App também os exclui.</li>
+  <li>Excluir dados do dispositivo: exclua scripts individuais dentro do App; em "Relatórios de execução", exclua uma execução ou limpe todos os registros; ou use "Configurações → Apps → Armazenamento → Limpar dados" para apagar tudo de uma vez. A desinstalação do App também os exclui;</li>
+  <li>Exportar e compartilhar: você pode exportar expressamente os registros de execução para uma tabela (gravada no diretório "Downloads" do sistema); o App não envia esses conteúdos a nenhum terceiro.</li>
 </ul>
 <p>Direitos do titular de dados sob o RGPD (para usuários no EEE): você tem o direito de acessar, retificar e excluir seus dados pessoais, de restringir ou se opor ao tratamento, à portabilidade dos dados e de retirar seu consentimento a qualquer momento (a retirada não afeta o tratamento já realizado antes dela),
 bem como o direito de apresentar reclamação à autoridade de proteção de dados do seu Estado-membro de residência. Para exercer esses direitos ou retirar o consentimento, envie um e-mail para <a href="mailto:wallehu99@gmail.com">wallehu99@gmail.com</a> informando a versão do app (veja "Configurações → Versão").</p>
@@ -207,12 +228,12 @@ bem como o direito de apresentar reclamação à autoridade de proteção de dad
 <p class="meta">Data de entrada em vigor: novembro de 2026 | Produto: Auto Touch</p>
 
 <p>Ao tocar em "Começar" na tela da apresentação inicial do primeiro uso, você confirma que leu e aceita estes Termos; você pode parar de usar e desinstalar o App a qualquer momento. O App é uma ferramenta de automação de tela no dispositivo,
-opera no modelo "gratuito + anúncios" e precisa de conexão de rede para oferecer esses recursos por completo.</p>
+opera no modelo "gratuito + anúncios + assinatura opcional com renovação automática" e precisa de conexão de rede para oferecer esses recursos por completo.</p>
 
 <h2>1. O que fornecemos</h2>
-<p>O App fornece o seguinte: no seu telefone, grava e salva um conjunto de scripts de operação (toque por coordenada, toque por texto de controle, deslizamento, tecla Home, tecla Voltar) e os executa automaticamente na ordem e com os atrasos que você organizar.
+<p>O App fornece o seguinte: no seu telefone, grava e salva um conjunto de scripts de operação (toque por coordenada, toque por texto de controle, deslizamento, tecla Home, tecla Voltar, digitação em campos de entrada, captura de texto da tela e capturas de tela) e os executa automaticamente na ordem e com os atrasos que você organizar, deixando relatórios de execução que você pode consultar e exportar.
 O App não executa nenhuma ação que você não tenha organizado, nem oferece conteúdo, transações ou serviços gerenciados em seu nome.</p>
-<p>Todos os recursos do App são gratuitos; não há taxas, assinaturas nem desbloqueios pagos. Se você vir dentro do app entradas que aleguem "desbloquear scripts por pagamento" ou "acelerar a execução", isso é conteúdo enganoso de anúncio — não confie nele.</p>
+<p>As funções principais do App são gratuitas; sem assinatura, você começa com 1 espaço para script e pode aumentá-lo gradualmente por meio de vídeos com recompensa na página inicial. Também há uma assinatura <strong>opcional</strong> com renovação automática (versão premium), que remove os anúncios do App e elimina o limite de espaços para scripts. Assinar é totalmente voluntário; sem assinatura, você continua podendo usar as funções principais locais do App. As condições específicas estão em "3. Assinatura e renovação automática" abaixo. Se um anúncio de terceiros dentro do App afirmar "desbloquear scripts por pagamento" ou "acelerar a execução", será conteúdo enganoso do anúncio, sem relação com a assinatura oficial; não confie nele.</p>
 
 <h2>2. Rede e anúncios</h2>
 <ul>
@@ -220,21 +241,32 @@ O App não executa nenhuma ação que você não tenha organizado, nem oferece c
   <li>Os anúncios aparecem quer você consinta ou não a personalização: consentir veicula anúncios personalizados e ativa a análise; recusar veicula apenas anúncios não personalizados e mantém a análise desativada. O escopo de dados está descrito na Política de Privacidade desta página;</li>
   <li>Carregar anúncios exige conexão de rede; recusar o consentimento não desliga os anúncios nem afeta o uso dos seus scripts no dispositivo;</li>
   <li>O conteúdo, a disponibilidade e os termos dos serviços de terceiros de publicidade e análise são de responsabilidade desse terceiro; qualquer transação ou disputa entre você e eles não tem relação com o App;</li>
-  <li>Não clique em anúncios enganosos para pagar ou baixar — o App não possui qualquer mecanismo de desbloqueio pago desse tipo.</li>
+  <li>Não clique em anúncios enganosos para pagar ou baixar — a única forma oficial de pagamento do App é a assinatura opcional descrita acima, contratada exclusivamente pelo Google Play; não existe nenhum outro mecanismo de "desbloqueio pago".</li>
 </ul>
 
-<h2>3. Seu uso aceitável</h2>
+<h2>3. Assinatura e renovação automática</h2>
+<ul>
+  <li>O App oferece uma assinatura opcional com renovação automática (versão premium), com planos mensais e anuais, para remover os anúncios do App e eliminar o limite de espaços para scripts; não assinar não afeta o uso normal das funções principais locais do App;</li>
+  <li>O preço da assinatura, o período de cobrança e a existência de um teste gratuito são os indicados na página de pagamento do Google Play; a assinatura é renovada automaticamente até que você a cancele;</li>
+  <li>A compra, o pagamento, os impostos, as faturas, os reembolsos e o cancelamento são tratados pelo <strong>Google Play</strong>; o App não coleta, não recebe nem armazena seu cartão bancário nem outras informações de pagamento;</li>
+  <li>A credencial de compra (purchaseToken) e as informações do pedido devolvidas pelo Google Play são usadas apenas para verificar seus benefícios de assinatura <strong>no dispositivo</strong>; não são enviadas ao servidor do desenvolvedor (o App não tem servidor de assinaturas) nem usadas para identificar você;</li>
+  <li>Você pode consultar, gerenciar ou cancelar a assinatura e alterar a forma de pagamento a qualquer momento na central de assinaturas do Google Play; após cancelar, seus benefícios continuam válidos até o fim do período pago atual;</li>
+  <li>Se o plano escolhido incluir um teste gratuito, ao fim do teste a cobrança automática correspondente ao período será realizada, salvo se você cancelar antes.</li>
+</ul>
+
+<h2>4. Seu uso aceitável</h2>
 <p>Você deve usar o App dentro dos limites da lei e arcar com as consequências do seu próprio uso. Você concorda em não usar o App para:</p>
 <ul>
   <li>interferir na ordem normal de outros produtos, como reserva abusiva de ingressos/itens, cadastros falsos, curtidas ou seguidores em massa, ou ferramentas de trapaça;</li>
   <li>assediar outras pessoas, enviar mensagens irrelevantes em massa ou violar direitos de terceiros;</li>
   <li>burlar as verificações de segurança de outros apps ou acessar dados ou recursos proibidos por seus termos;</li>
   <li>drenar maliciosamente a receita publicitária do App por meio de scripts que simulam cliques ou impressões;</li>
+  <li>usar ações de captura ou relatórios de execução para coletar ou manter informações pessoais de outras pessoas (como conversas ou documentos de identidade) e divulgá-las;</li>
   <li>quebrar, fazer engenharia reversa ou redistribuir o App, ou remover ou alterar a marca e a exibição de anúncios do App.</li>
 </ul>
 <p class="note">Os termos de uso da maioria dos apps proíbem scripts de automação e ferramentas externas. Antes de usar o App, confirme primeiro se o app-alvo permite operação automatizada; caso contrário, você arca sozinho com as consequências resultantes, como risco de conta ou perda de dados.</p>
 
-<h2>4. Riscos e isenções de responsabilidade</h2>
+<h2>5. Riscos e isenções de responsabilidade</h2>
 <ul>
   <li>O App depende do "Serviço de Acessibilidade" do sistema, que você ativa por conta própria nas configurações; desligar a permissão interrompe toda a capacidade;</li>
   <li>Os scripts rodam por coordenada e texto, então uma reformulação da interface, um pop-up sobreposto ou uma mudança de resolução podem causar um toque no lugar errado. Não os execute em páginas irreversíveis, como pagamento, transferência de dinheiro ou exclusão de dados;</li>
@@ -243,17 +275,17 @@ O App não executa nenhuma ação que você não tenha organizado, nem oferece c
   <li>O App é fornecido "no estado em que se encontra", sem garantia expressa ou implícita de disponibilidade ou precisão, e sem responsabilidade por perdas indiretas.</li>
 </ul>
 
-<h2>5. Dados e backup</h2>
-<p>Os scripts que você cria ficam salvos apenas no dispositivo e pertencem a você. O App não tem obrigação de backup: trocar de dispositivo, limpar os dados ou desinstalar o App faz perder todos os scripts. O tratamento dos dados de script (inclusive o que, se algo, é enviado para anúncios e análise) está descrito na Política de Privacidade desta página.</p>
+<h2>6. Dados e backup</h2>
+<p>Os scripts que você cria, os textos de entrada, o conteúdo capturado e os relatórios de execução ficam salvos apenas no dispositivo e pertencem a você. O App não tem obrigação de backup: trocar de dispositivo, limpar os dados ou desinstalar o App faz perder todos os scripts e registros (os relatórios mantêm apenas as 100 execuções mais recentes e as capturas apenas as 50 imagens mais recentes, com limpeza automática ao exceder esses limites). Para preservá-los, use a função de exportação do App. O tratamento dos dados (inclusive quais informações são enviadas para anúncios e análise) está descrito na Política de Privacidade desta página.</p>
 
-<h2>6. Propriedade intelectual</h2>
+<h2>7. Propriedade intelectual</h2>
 <p>A propriedade intelectual do programa do App, de seu design e dos demais materiais que não sejam conteúdo do usuário pertence ao desenvolvedor ou aos respectivos titulares de direitos. Os direitos sobre o conteúdo de script que você cria usando o App pertencem a você ou aos titulares originais.</p>
 
-<h2>7. Alterações e rescisão destes Termos</h2>
+<h2>8. Alterações e rescisão destes Termos</h2>
 <p>Podemos atualizar estes Termos por mudanças de recursos, de modelo de negócio ou por exigência legal; os Termos atualizados entram em vigor ao serem publicados nesta página, e alterações importantes são anunciadas de forma proeminente no App. Se você não concordar com as mudanças, pare de usar e desinstale o App.
 Você pode parar de usar o App a qualquer momento; as cláusulas sobre restrições de uso, isenções de responsabilidade e propriedade intelectual sobrevivem à rescisão destes Termos.</p>
 
-<h2>8. Contato</h2>
+<h2>9. Contato</h2>
 <p>Se tiver dúvidas sobre estes Termos, envie um e-mail ao desenvolvedor em <a href="mailto:wallehu99@gmail.com">wallehu99@gmail.com</a> informando a versão do app (veja "Configurações → Versão").</p>
 
 </body>

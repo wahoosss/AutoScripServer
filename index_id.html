@@ -7,19 +7,21 @@
 
     Maintenance rule:
     - Compliance baseline: distributed via Google Play; privacy compliance follows Google Play policies + GDPR (EEA/UK);
-    - this app is a free, ad-financed, networked tool; ads and diagnostics are stated in the present tense, third-party
-      SDKs are disclosed on this page;
+    - this app is a networked tool operating on a "free + ads + optional subscription" model; ads, diagnostics, and
+      subscription purchases (via Google Play, with entitlement checks on-device and no subscription backend) are
+      stated in the present tense, and third-party SDKs are disclosed on this page;
     - consent model (must match the code): the last onboarding screen shows this document with a pre-checked box; the user
       actively tapping "Mulai" = consent, unchecking = decline. Declining still shows non-personalized ads but keeps
       Firebase analytics off and every on-device feature working. EEA/UK users additionally choose via Google UMP, and
       that choice prevails;
-    - index_zh.html (Chinese) is the AUTHORITATIVE wording; this file mirrors it section by section — when the Chinese
-      changes, update ALL language copies in the same commit, never one file;
-    - whenever a new data processor (ad / analytics / consent-management SDK) is integrated, add its name, data scope and
-      official privacy link here (and in every copy) BEFORE deploying;
+    - index_zh.html (Chinese) is the AUTHORITATIVE wording; this file mirrors it section by section — synchronize ALL
+      language copies when the Chinese wording changes;
+    - whenever a new data processor (ad / analytics / consent-management / subscription-billing SDK) is integrated, add
+      its name, data scope and official privacy link here (and in every copy) BEFORE deploying;
     - verified SDK links (do not fabricate): https://policies.google.com/privacy,
       https://policies.google.com/technologies/ads, https://firebase.google.com/support/privacy,
-      https://posthog.com/privacy (WebFetch-checked Nov 2026, not 404)
+      https://posthog.com/privacy (WebFetch-checked Nov 2026, not 404),
+      https://support.google.com/googleplay/answer/7018481
       (https://firebase.google.com/policies is 404, do not use);
     - style: use <strong> only for genuine key promises; privacy section order is fixed as
       "0 at-a-glance → 1 consent → 2 collection → 3 accessibility → 4 third-party SDKs → 5 storage/sharing →
@@ -105,7 +107,7 @@
 <h2 class="doc-title" id="privacy">Kebijakan Privasi</h2>
 <p class="meta">Tanggal berlaku: November 2026 | Produk: Auto Touch</p>
 
-<p>Aplikasi ini adalah alat yang memutar skrip otomatisasi layar buatan Anda sendiri, berjalan di ponsel Anda. Ia beroperasi dengan model "gratis + iklan",
+<p>Aplikasi ini adalah alat yang menjalankan skrip otomatisasi antarmuka di ponsel Anda. Ia beroperasi dengan model "gratis + iklan + langganan opsional",
 sehingga terhubung ke jaringan untuk memuat iklan dan, setelah Anda menyetujui, mengirimkan statistik runtime dan informasi crash yang diperlukan. Aplikasi ini didistribusikan
 melalui Google Play, dan kepatuhan privasinya mengikuti kebijakan Google Play serta Peraturan Perlindungan Data Umum UE (GDPR). Berikut ringkasan singkat, lalu rinciannya.</p>
 
@@ -114,8 +116,10 @@ melalui Google Play, dan kepatuhan privasinya mengikuti kebijakan Google Play se
   <ul>
     <li>Skrip yang Anda susun (posisi ketukan, koordinat, teks, durasi, jumlah pengulangan, nama skrip)<strong>hanya disimpan di perangkat</strong>, tidak pernah diunggah, dan tidak pernah dipakai sebagai dasar penargetan iklan.</li>
     <li>Aplikasi ini tetap gratis berkat iklan Google AdMob, yang memakai informasi perangkat, jaringan, dan pengenal iklan (GAID).</li>
+    <li>Aplikasi ini menyediakan langganan berperpanjangan otomatis (Versi Premium) yang bersifat opsional. <strong>Seluruh pembelian dan pembayaran langganan ditangani Google Play; Aplikasi tidak mengumpulkan, tidak menerima, dan tidak menyimpan informasi pembayaran Anda apa pun.</strong> Bukti pembelian (purchaseToken) dan informasi pesanan yang dikembalikan Google Play hanya disimpan di perangkat Anda untuk memverifikasi hak langganan, tidak diunggah ke server pengembang (Aplikasi tidak memiliki server langganan), dan tidak dipakai untuk mengenali siapa Anda. Pembatalan langganan, pengembalian dana, dan invoice juga ditangani di Google Play.</li>
     <li>Pada peluncuran pertama Anda dapat menyetujui atau menolak: setuju = iklan terpersonalisasi + analitik aktif; tolak = hanya iklan non-pribadi, analitik mati. <strong>Pilih mana pun, semua fungsi di perangkat tetap dapat digunakan.</strong></li>
     <li>Kami tidak mengumpulkan kontak, SMS, riwayat panggilan, foto, atau lokasi tepat Anda, dan tidak membaca kata sandi atau informasi pembayaran yang Anda ketik di aplikasi lain.</li>
+    <li>Teks yang disiapkan untuk tindakan input, teks layar dan tangkapan layar yang diperoleh tindakan pengumpulan, serta laporan eksekusi (termasuk waktu, posisi, dan isi setiap langkah)<strong>juga hanya disimpan di perangkat</strong>, <strong>dan tidak ada satu byte pun yang dilaporkan</strong>; mengekspor tabel dan mengosongkan catatan hanya dapat dilakukan dengan tindakan aktif Anda.</li>
   </ul>
 </div>
 
@@ -137,7 +141,16 @@ langsung menentukan apakah iklan terpersonalisasi dan apakah analitik diaktifkan
 <p>Posisi ketukan/geseran, koordinat, durasi, jeda, dan jumlah pengulangan yang Anda tandai di jendela mengambang, serta nama dan deskripsi skrip yang Anda isi sendiri, ditulis ke direktori privat Aplikasi di perangkat Anda.
 Data itu tidak diunggah dan tidak dipakai sebagai dasar penargetan iklan. Mencopot Aplikasi akan menghapusnya.</p>
 
-<h3>2.2 Informasi untuk pengiriman iklan (terjadi entah Anda menyetujui personalisasi atau tidak)</h3>
+<h3>2.2 Isi input, hasil pengumpulan, dan laporan eksekusi: juga hanya tinggal di perangkat</h3>
+<p>Aplikasi ini juga menyediakan tiga kemampuan penyusunan opsional. Seluruh isi yang dihasilkannya ditulis ke direktori privat Aplikasi di perangkat Anda, <strong>tidak diunggah dan tidak masuk ke jalur pelaporan analitik maupun crash</strong>:</p>
+<ul>
+  <li><strong>Tindakan input</strong>: teks yang Anda isi baris demi baris untuk dimasukkan melalui skrip (beserta urutan pemakaiannya) disimpan di perangkat bersama skrip;</li>
+  <li><strong>Tindakan pengumpulan</strong>: hanya ketika Anda memasukkan tindakan pengumpulan ke dalam skrip dan skrip mencapai langkah itu, Aplikasi membaca teks kontrol pada layar saat ini atau mengambil tangkapan layar saat ini. Teks yang diperoleh ditulis ke catatan eksekusi di perangkat, sedangkan tangkapan layar disimpan ke subdirektori <code>screenshots</code> dalam direktori privat Aplikasi, <strong>tidak masuk ke galeri sistem</strong>, dan tidak dapat dibaca oleh aplikasi lain di ponsel Anda. Paling banyak 50 tangkapan layar terbaru disimpan, dengan total sekitar 20 MB; setelah melebihi batas, tangkapan terlama dihapus otomatis.</li>
+  <li><strong>Laporan eksekusi</strong>: mencatat waktu, nama tindakan, posisi ketukan, serta isi yang dimasukkan atau dikumpulkan pada setiap langkah setiap eksekusi, agar Anda dapat memeriksa alur setelahnya. Hanya 100 eksekusi terbaru yang disimpan, dan Anda dapat melihat, menghapus satu eksekusi, atau mengosongkan semuanya sekaligus di dalam Aplikasi.</li>
+</ul>
+<p>Tabel CSV hanya dibuat ketika Anda secara aktif menekan "Ekspor", lalu ditulis ke direktori "Unduhan" sistem; penyimpanan dan pembagiannya setelah itu sepenuhnya menjadi keputusan Anda. Menghapus laporan, mengosongkan catatan, mencopot Aplikasi, atau menghapus data Aplikasi juga akan menghapus seluruh isi di atas.</p>
+
+<h3>2.3 Informasi untuk pengiriman iklan (terjadi entah Anda menyetujui personalisasi atau tidak)</h3>
 <p>Untuk memuat dan mengirim iklan serta melakukan deduplikasi, atribusi, dan pencegahan penyalahgunaan, SDK iklan (Google AdMob) memproses hal-hal berikut:</p>
 <ul>
   <li>Informasi perangkat dan aplikasi: model perangkat, merek, versi OS, resolusi dan kepadatan piksel layar, versi aplikasi, bahasa dan wilayah;</li>
@@ -146,7 +159,7 @@ Data itu tidak diunggah dan tidak dipakai sebagai dasar penargetan iklan. Mencop
 </ul>
 <p>Saat Anda menyetujui, Google boleh memakai informasi di atas untuk penargetan terpersonalisasi; saat Anda menolak, iklan dikirim secara non-pribadi (lihat bagian 1). Konten iklan tidak membaca isi maupun koordinat skrip Anda.</p>
 
-<h3>2.3 Informasi untuk analitik dan diagnosis crash (hanya dikumpulkan setelah Anda menyetujui)</h3>
+<h3>2.4 Informasi untuk analitik dan diagnosis crash (hanya dikumpulkan setelah Anda menyetujui)</h3>
 <p>Hanya setelah Anda membuat pilihan persetujuan sebagaimana dijelaskan di bagian 1 (untuk pengguna EEA/Inggris, menyetujui analitik di UMP), Aplikasi mengaktifkan analitik, yang kemudian mengumpulkan:</p>
 <ul>
   <li>Informasi penggunaan: peristiwa seperti ketukan pada fitur, tampilan layar, peluncuran dan durasi latar depan, serta kode hasil sukses/gagal dari eksekusi skrip; peristiwa penggunaan ini diterima oleh Google Firebase Analytics dan PostHog, masing-masing satu salinan;</li>
@@ -154,14 +167,20 @@ Data itu tidak diunggah dan tidak dipakai sebagai dasar penargetan iklan. Mencop
 </ul>
 <p>Informasi penggunaan yang dilaporkan hanya berisi nilai perilaku seperti "tombol mana yang ditekan, apakah eksekusi ini berhasil"; tidak pernah menyertakan nama skrip, teks yang disiapkan untuk input, konten layar atau tangkapan layar yang dikumpulkan, bidang mana pun dari laporan eksekusi, maupun koordinat. Analitik memakai pengenal anonim yang dibuat secara acak untuk membedakan perangkat dan versi aplikasi (disimpan di perangkat Anda, dipakai untuk deduplikasi lintas peristiwa, bukan IMEI / Android ID); Aplikasi tidak memiliki sistem akun dan tidak pernah menautkan identitas nyata apa pun padanya. Jika Anda menolak, baik Firebase maupun PostHog tidak pernah diinisialisasi, dan sama sekali tidak ada data penggunaan maupun crash di atas yang keluar dari perangkat Anda — bahkan satu byte pun.</p>
 
+<h3>2.5 Informasi langganan dan pembelian</h3>
+<p>Hanya ketika Anda secara aktif memilih langganan Versi Premium, Google Play Billing memproses pembelian. Metode pembayaran, kartu bank, dan informasi pembayaran lainnya ditangani langsung oleh Google Play, dan Aplikasi tidak menyentuhnya.
+ID produk, status pembelian, bukti pembelian (purchaseToken), dan informasi pesanan yang dikembalikan saat penyelesaian hanya disimpan di perangkat untuk menentukan hak Versi Premium; Aplikasi tidak memiliki server langganan, tidak mengunggah informasi ini ke server pengembang, dan tidak menggunakannya untuk mengenali siapa Anda.
+Meninjau, membatalkan, meminta pengembalian dana, dan memperoleh invoice langganan menjadi tanggung jawab Pusat Langganan Google Play; setelah dibatalkan, hak langganan tetap berlaku hingga akhir periode berbayar yang sedang berjalan.</p>
+
 <h2>3. Izin Aksesibilitas: mengapa dibutuhkan, dan apa yang tidak dilakukannya</h2>
 <p>Aplikasi ini memerlukan izin "Layanan Aksesibilitas" sistem untuk melakukan ketukan dan geseran otomatis — cara umum alat otomatisasi semacam ini mengimplementasikan klik. Mengenai izin ini, ketahuilah:</p>
 <ul>
   <li>Anda menyalakannya sendiri di pengaturan sistem dan dapat mematikannya di tempat yang sama kapan pun; setelah dimatikan, Aplikasi segera kehilangan seluruh kemampuan otomatisasinya;</li>
-  <li>Aplikasi memakainya hanya untuk menjalankan<strong>skrip yang Anda susun sendiri</strong>; ia tidak menelusuri, mencatat, atau mengunggah isi layar aplikasi lain di latar belakang;</li>
+  <li>Aplikasi memakainya hanya untuk menjalankan<strong>skrip yang Anda susun sendiri</strong>; ia tidak menelusuri, mencatat, atau mengunggah isi layar aplikasi lain di latar belakang; hanya ketika Anda memasukkan tindakan "kumpulkan teks layar" atau "ambil tangkapan layar" ke dalam skrip, ia membaca teks atau gambar pada layar saat itu ketika langkah tersebut dieksekusi, dan hasilnya hanya ditulis di perangkat (lihat bagian 2.2);</li>
   <li>Konten sensitif yang Anda ketik di aplikasi lain — kata sandi, informasi pembayaran, dan sejenisnya — tidak dikenali, tidak dicatat, dan tidak diunggah oleh Aplikasi.</li>
 </ul>
-<p class="note">Saran: jangan menjalankan skrip otomatisasi pada halaman yang menyangkut pembayaran, perbankan, atau verifikasi identitas; koordinat skrip disimpan di perangkat, jadi perhatikan informasi yang mungkin terkandung di dalamnya saat Anda membagikan atau mencadangkan ponsel.</p>
+<p class="note">Saran: jangan menjalankan skrip otomatisasi pada halaman yang menyangkut pembayaran, perbankan, atau verifikasi identitas; koordinat skrip disimpan di perangkat, jadi perhatikan informasi yang mungkin terkandung di dalamnya saat Anda membagikan atau mencadangkan ponsel.
+Jika Anda memasukkan tindakan "kumpulkan teks layar" atau "ambil tangkapan layar" ke dalam skrip, isi layar yang terlihat saat eksekusi (yang mungkin memuat pesan orang lain kepada Anda) akan ditulis ke catatan eksekusi dan direktori tangkapan layar di perangkat; gunakan kedua tindakan ini hanya pada halaman yang benar-benar membutuhkannya.</p>
 
 <h2>4. Daftar SDK pihak ketiga</h2>
 <p>Semua SDK pihak ketiga yang diintegrasikan Aplikasi tercantum di bawah, masing-masing dalam satu kalimat yang menjelaskan "siapa, data apa, untuk apa"; penanganan lengkap dan yang berlaku diatur oleh kebijakan privasi resmi masing-masing penyedia (ikuti tautannya untuk melihat).
@@ -172,14 +191,15 @@ Data itu tidak diunggah dan tidak dipakai sebagai dasar penargetan iklan. Mencop
   <li><strong>PostHog (PostHog Android SDK)</strong>: backend analitik produk yang hanya diaktifkan setelah Anda setuju; mengumpulkan peristiwa penggunaan fitur (peluncuran, tampilan layar, ketukan tombol, kode hasil eksekusi skrip, dan nilai serupa), informasi dasar aplikasi dan perangkat (sistem operasi, model perangkat, parameter layar, bahasa dan wilayah, jenis jaringan), pengenal dan versi aplikasi, serta satu pengenal anonim yang dibuat secara acak; tidak menyertakan nama skrip, koordinat, teks input, konten yang dikumpulkan, maupun tangkapan layar, dan crash tidak dilaporkan melaluinya. Laporan dikirim melalui HTTPS ke <strong>cloud AS PostHog (https://us.i.posthog.com)</strong>; servernya sementara memakai alamat IP permintaan untuk menurunkan wilayah kasar (negara/provinsi/kota) lalu membuangnya, tanpa menyimpan IP Anda (proyek ini mengaktifkan "Discard client IP" di konsol PostHog). Aplikasi tidak mengaktifkan replay sesi maupun perekaman layar PostHog; tidak diinisialisasi maupun mengunggah jika Anda menolak. Lihat <a href="https://posthog.com/privacy">posthog.com/privacy</a>;</li>
   <li><strong>Google User Messaging Platform (UMP)</strong>: menampilkan antarmuka persetujuan yang patuh kepada pengguna EEA/Inggris, mencatat dan meneruskan pilihan persetujuan Anda agar dibaca oleh AdMob dan Firebase; memproses informasi dasar perangkat dan aplikasi serta wilayah kasar. Lihat <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>;</li>
   <li><strong>Google Play Services (Layanan Google Play)</strong>: menyediakan kapabilitas platform mendasar seperti pengenal iklan (GAID), yang darinya Aplikasi membaca pengenal iklan. Lihat <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.</li>
+  <li><strong>Google Play Billing (Penagihan Google Play)</strong>: hanya digunakan saat Anda memilih langganan Versi Premium untuk mengajukan pembelian kepada Google Play dan memverifikasi hak langganan di perangkat; Aplikasi tidak menyentuh informasi pembayaran Anda, dan bukti pembelian (purchaseToken) hanya dipakai di perangkat untuk menentukan hak, tidak diunggah ke server pengembang. Lihat <a href="https://support.google.com/googleplay/answer/7018481">Bantuan Langganan Google Play</a>.</li>
 </ul>
 
 <h2>5. Penyimpanan, pembagian, dan perlindungan informasi</h2>
 <ul>
-  <li>Lokasi dan lama penyimpanan: data perangkat disimpan di direktori privat Aplikasi; data iklan dan analitik yang dikirim melalui jaringan ditangani Google dan PostHog sesuai kebijakan masing-masing, dan data yang dikirim Aplikasi ke servernya disimpan paling lama 12 bulan, lalu dihapus atau dianonimkan;</li>
-  <li>Keamanan transmisi: semua permintaan jaringan memakai HTTPS, dan permintaan iklan maupun analitik tidak membawa isi skrip Anda;</li>
-  <li>Lingkup pembagian: kami berbagi dengan pihak ketiga di atas hanya sejauh diperlukan untuk menyediakan iklan, analitik, dan pemecahan masalah, dan kami tidak pernah menjual informasi pribadi Anda; bila diwajibkan oleh hukum atau oleh otoritas berwenang, kami dapat memberikannya dan akan memberi tahu Anda sejauh yang diizinkan;</li>
-  <li>Transfer lintas batas: Google AdMob / Firebase / UMP dan PostHog dapat melibatkan transfer data ke luar negeri (misalnya ke server global Google atau server cloud AS PostHog); kami berpijak pada dokumen ini dan Klausul Kontraktual Standar (SCC) pihak ketiga terkait serta mekanisme kepatuhan lain sebagai dasar transfer.</li>
+  <li>Lokasi dan lama penyimpanan: data perangkat (skrip, teks yang disiapkan untuk input, hasil pengumpulan, tangkapan layar, laporan eksekusi) disimpan di direktori privat Aplikasi; laporan eksekusi hanya disimpan untuk 100 eksekusi terbaru dan tangkapan layar hanya untuk 50 tangkapan terbaru; data iklan dan analitik yang dikirim melalui jaringan ditangani Google dan PostHog sesuai kebijakan masing-masing, dan data yang dikirim Aplikasi ke servernya disimpan paling lama 12 bulan, lalu dihapus atau dianonimkan;</li>
+  <li>Keamanan transmisi: semua permintaan jaringan memakai HTTPS, dan permintaan iklan maupun analitik tidak membawa isi skrip maupun hasil pengumpulan Anda;</li>
+  <li>Lingkup pembagian: kami berbagi dengan pihak ketiga di atas hanya sejauh diperlukan untuk menyediakan iklan, analitik, pemecahan masalah, dan penyelesaian langganan, dan kami tidak pernah menjual informasi pribadi Anda; bila diwajibkan oleh hukum atau oleh otoritas berwenang, kami dapat memberikannya dan akan memberi tahu Anda sejauh yang diizinkan;</li>
+  <li>Transfer lintas batas: Google AdMob / Firebase / UMP / Google Play Billing dan PostHog dapat melibatkan transfer data ke luar negeri (misalnya ke server global Google atau server cloud AS PostHog); kami berpijak pada dokumen ini dan Klausul Kontraktual Standar (SCC) pihak ketiga terkait serta mekanisme kepatuhan lain sebagai dasar transfer.</li>
 </ul>
 
 <h2>6. Kontrol dan hak Anda</h2>
@@ -188,8 +208,10 @@ Data itu tidak diunggah dan tidak dipakai sebagai dasar penargetan iklan. Mencop
   <li>Pilihan persetujuan: di layar onboarding terakhir melalui kotak centang; pengguna EEA/Inggris dapat membuat dan mengubah pilihan di antarmuka persetujuan Google (UMP);</li>
   <li>Matikan iklan terpersonalisasi: atur ulang atau matikan pengenal iklan perangkat (GAID) di pengaturan sistem — Anda tetap akan melihat iklan, hanya saja tidak lagi ditargetkan berdasarkan minat;</li>
   <li>Hentikan analitik: tolak persetujuan, atau hapus data aplikasi lalu pilih "tolak" lagi, untuk mematikan analitik (Firebase dan PostHog);</li>
+  <li>Kelola langganan: tinjau, batalkan, atau ubah langganan di Pusat Langganan Google Play; pengembalian dana dan invoice juga ditangani Google Play;</li>
   <li>Blokir jaringan: larang akses jaringan Aplikasi di "Manajemen aplikasi" sistem — iklan tidak akan dapat dimuat dan data runtime tidak dapat dikirim, tetapi skrip dan eksekusi Anda di perangkat tidak terpengaruh;</li>
-  <li>Hapus data perangkat: hapus skrip tertentu di dalam Aplikasi, atau gunakan "Setelan → Aplikasi → Penyimpanan → Hapus data" untuk menghapus semuanya sekaligus; mencopot Aplikasi juga akan menghapusnya.</li>
+  <li>Hapus data perangkat: hapus skrip tertentu di dalam Aplikasi, hapus satu eksekusi atau kosongkan seluruh catatan di halaman "Laporan Eksekusi", atau gunakan "Setelan → Aplikasi → Penyimpanan → Hapus data" untuk menghapus semuanya sekaligus; mencopot Aplikasi juga akan menghapusnya;</li>
+  <li>Ekspor dan bagikan: catatan eksekusi dapat Anda ekspor sendiri menjadi berkas tabel (ditulis ke direktori "Unduhan" sistem), dan Aplikasi tidak mengirim isi tersebut kepada pihak ketiga mana pun.</li>
 </ul>
 <p>Hak subjek data GDPR (untuk pengguna di EEA): Anda berhak mengakses, memperbaiki, dan menghapus data pribadi Anda, membatasi atau menentang pemrosesannya, meminta portabilitas data, dan menarik persetujuan Anda kapan pun (penarikan tidak memengaruhi pemrosesan yang telah dilakukan sebelum penarikan),
 serta berhak mengajukan pengaduan kepada otoritas pengawas perlindungan data di negara tempat tinggal Anda. Untuk menggunakan hak-hak ini atau menarik persetujuan, kirim email ke <a href="mailto:wallehu99@gmail.com">wallehu99@gmail.com</a> dan sertakan nomor versi aplikasi (lihat "Setelan → Versi").</p>
@@ -207,13 +229,14 @@ serta berhak mengajukan pengaduan kepada otoritas pengawas perlindungan data di 
 <h2 class="doc-title" id="terms">Ketentuan Layanan</h2>
 <p class="meta">Tanggal berlaku: November 2026 | Produk: Auto Touch</p>
 
-<p>Dengan menekan "Mulai" di layar onboarding peluncuran pertama, Anda menyatakan telah membaca dan menyetujui Ketentuan ini; Anda dapat berhenti menggunakan dan mencopot Aplikasi kapan pun. Aplikasi ini adalah alat otomatisasi layar di perangkat,
-beroperasi dengan model "gratis + iklan", dan memerlukan koneksi jaringan untuk menyediakan kapabilitas ini secara penuh.</p>
+<p>Dengan menekan "Mulai" di layar onboarding peluncuran pertama, Anda menyatakan telah membaca dan menyetujui Ketentuan ini; Anda dapat berhenti menggunakan dan mencopot Aplikasi kapan pun. Aplikasi ini adalah alat yang menyediakan kemampuan otomatisasi antarmuka di perangkat,
+beroperasi dengan model "gratis + iklan + langganan opsional", dan memerlukan koneksi jaringan untuk menyediakan kapabilitas ini secara penuh.</p>
 
 <h2>1. Yang kami sediakan</h2>
-<p>Aplikasi ini menyediakan hal berikut: di ponsel Anda, ia merekam dan menyimpan sekumpulan skrip operasi (ketuk berdasarkan koordinat, ketuk berdasarkan teks kontrol, geser, tombol Home, tombol Back) dan menjalankannya secara otomatis dalam urutan dan jeda yang Anda susun.
+<p>Aplikasi ini menyediakan hal berikut: di ponsel Anda, ia merekam dan menyimpan sekumpulan skrip operasi (ketuk berdasarkan koordinat, ketuk berdasarkan teks kontrol, geser, tombol Home, tombol Back, mengisi teks ke kolom input, mengumpulkan teks layar, dan mengambil tangkapan layar),
+lalu menjalankannya secara otomatis dalam urutan dan jeda yang Anda susun, sekaligus menyediakan laporan eksekusi yang dapat Anda tinjau dan ekspor.
 Aplikasi ini tidak melakukan tindakan apa pun yang belum Anda susun, dan tidak menyediakan konten, transaksi, atau layanan pengelolaan atas nama Anda.</p>
-<p>Semua fitur Aplikasi ini gratis; tidak ada biaya, langganan, maupun buka kunci berbayar. Jika Anda melihat di dalam aplikasi pintu masuk yang mengklaim "buka skrip dengan membayar" atau "percepat eksekusi", itu adalah konten iklan yang menyesatkan — jangan dipercaya.</p>
+<p>Fungsi inti Aplikasi dapat digunakan secara gratis; saat belum berlangganan, tersedia awal 1 slot skrip yang dapat Anda tambahkan secara bertahap melalui video insentif di beranda. Aplikasi juga menyediakan langganan berperpanjangan otomatis (Versi Premium) yang <strong>opsional</strong>, yang menghilangkan iklan di dalam Aplikasi dan menghapus batas jumlah slot skrip. Berlangganan sepenuhnya bersifat sukarela, dan tanpa berlangganan Anda tetap dapat menggunakan fungsi inti di perangkat; ketentuan langganan dijelaskan dalam "3. Langganan dan perpanjangan otomatis" di bawah. Selain itu, jika materi iklan pihak ketiga di dalam Aplikasi mengklaim "buka kunci skrip dengan membayar" atau "percepat eksekusi", klaim itu merupakan konten iklan yang menyesatkan dan tidak terkait dengan langganan resmi Aplikasi — jangan dipercaya.</p>
 
 <h2>2. Jaringan dan iklan</h2>
 <ul>
@@ -221,21 +244,32 @@ Aplikasi ini tidak melakukan tindakan apa pun yang belum Anda susun, dan tidak m
   <li>Iklan ditampilkan entah Anda menyetujui personalisasi atau tidak: menyetujui mengirim iklan terpersonalisasi dan mengaktifkan analitik, menolak hanya mengirim iklan non-pribadi dan tidak mengaktifkan analitik. Lingkup datanya diuraikan di Kebijakan Privasi pada halaman ini;</li>
   <li>Memuat iklan memerlukan koneksi jaringan; menolak persetujuan tidak mematikan iklan maupun memengaruhi penggunaan skrip Anda di perangkat;</li>
   <li>Konten, ketersediaan, dan ketentuan layanan iklan serta analitik pihak ketiga adalah tanggung jawab pihak ketiga itu; transaksi atau perselisihan antara Anda dan mereka tidak terkait dengan Aplikasi;</li>
-  <li>Jangan klik iklan yang menyesatkan untuk membayar atau mengunduh — Aplikasi tidak memiliki mekanisme buka kunci berbayar semacam itu sama sekali.</li>
+  <li>Jangan klik iklan yang menyesatkan untuk membayar atau mengunduh — satu-satunya cara resmi melakukan pembayaran di Aplikasi adalah langganan opsional di atas, dan hanya melalui Google Play; tidak ada mekanisme "buka kunci berbayar" lain.</li>
 </ul>
 
-<h2>3. Penggunaan yang dapat diterima</h2>
+<h2>3. Langganan dan perpanjangan otomatis</h2>
+<ul>
+  <li>Aplikasi menyediakan langganan berperpanjangan otomatis (Versi Premium) yang opsional, dengan pilihan bulanan dan tahunan, untuk menghilangkan iklan di dalam Aplikasi dan menghapus batas jumlah slot skrip; tidak berlangganan tidak memengaruhi penggunaan normal fungsi inti di perangkat;</li>
+  <li>Harga langganan, periode penagihan, dan apakah tersedia uji coba gratis mengikuti halaman penyelesaian Google Play; langganan akan diperpanjang otomatis hingga Anda membatalkannya;</li>
+  <li>Pembelian, pembayaran, pajak, invoice, pengembalian dana, dan pembatalan semuanya ditangani oleh <strong>Google Play</strong>; Aplikasi tidak mengumpulkan, tidak menerima, dan tidak menyimpan informasi kartu bank maupun informasi pembayaran Anda;</li>
+  <li>Bukti pembelian (purchaseToken) dan informasi pesanan yang dikembalikan Google Play hanya digunakan untuk memverifikasi hak langganan Anda di <strong>perangkat</strong>, tidak diunggah ke server pengembang (Aplikasi tidak memiliki server langganan), dan tidak dipakai untuk mengenali siapa Anda;</li>
+  <li>Anda dapat meninjau, mengelola, atau membatalkan langganan serta mengubah metode pembayaran kapan pun di Pusat Langganan Google Play; setelah dibatalkan, hak Anda tetap berlaku hingga akhir periode berbayar yang sedang berjalan;</li>
+  <li>Jika paket yang dipilih mencakup uji coba gratis, setelah uji coba berakhir Anda akan ditagih otomatis sesuai periode yang berlaku, kecuali jika membatalkannya sebelumnya.</li>
+</ul>
+
+<h2>4. Penggunaan yang dapat diterima</h2>
 <p>Anda harus menggunakan Aplikasi ini dalam batas yang diizinkan hukum dan menanggung sendiri akibat dari penggunaan Anda. Anda setuju untuk tidak menggunakan Aplikasi ini untuk:</p>
 <ul>
   <li>mengganggu keteraturan normal produk lain, seperti borong tiket/barang, pendaftaran palsu, suka atau ikuti secara massal, atau alat curang;</li>
   <li>mengganggu orang lain, mengirim pesan tidak relevan secara massal, atau melanggar hak orang lain;</li>
   <li>membelokan pemeriksaan keamanan aplikasi lain, atau mengakses data atau fitur yang dilarang oleh ketentuan mereka;</li>
   <li>menguras pendapatan iklan Aplikasi secara jahat dengan skrip yang memalsukan klik atau impresi;</li>
+  <li>mengumpulkan atau menyimpan informasi pribadi orang lain (seperti riwayat obrolan atau isi dokumen identitas) melalui tindakan pengumpulan atau laporan eksekusi, lalu menyebarkannya;</li>
   <li>membajak, melakukan rekayasa balik, atau mendistribusikan ulang Aplikasi, atau menghapus maupun mengubah merek dan tampilan iklan Aplikasi.</li>
 </ul>
 <p class="note">Sebagian besar ketentuan layanan aplikasi melarang skrip otomatisasi dan alat eksternal. Sebelum menggunakan Aplikasi ini, pastikan terlebih dahulu bahwa aplikasi target mengizinkan operasi otomatis; jika tidak, Anda menanggung sendiri akibat yang timbul, seperti risiko akun atau kehilangan data.</p>
 
-<h2>4. Risiko dan penyangkalan</h2>
+<h2>5. Risiko dan penyangkalan</h2>
 <ul>
   <li>Aplikasi ini bergantung pada "Layanan Aksesibilitas" sistem, yang Anda aktifkan sendiri di pengaturan sistem; mematikan izin tersebut menghentikan seluruh kemampuan;</li>
   <li>Skrip berjalan berdasarkan koordinat dan teks, sehingga redesain UI, pop-up yang menutupi, atau perubahan resolusi dapat menyebabkan ketukan pada tempat yang salah. Jangan jalankan di halaman yang tak dapat dibatalkan seperti pembayaran, transfer uang, atau penghapusan data;</li>
@@ -244,17 +278,17 @@ Aplikasi ini tidak melakukan tindakan apa pun yang belum Anda susun, dan tidak m
   <li>Aplikasi ini disediakan "sebagaimana adanya", tanpa jaminan ketersediaan atau akurasi baik tersurat maupun tersirat, dan tanpa tanggung jawab atas kerugian tidak langsung.</li>
 </ul>
 
-<h2>5. Data dan pencadangan</h2>
-<p>Skrip yang Anda buat hanya disimpan di perangkat dan menjadi milik Anda. Aplikasi ini tidak memiliki kewajiban pencadangan: mengganti perangkat, menghapus data, atau mencopot Aplikasi akan menghilangkan semua skrip. Penanganan data skrip (termasuk apa, jika ada, yang dikirim untuk iklan dan analitik) diuraikan di Kebijakan Privasi pada halaman ini.</p>
+<h2>6. Data dan pencadangan</h2>
+<p>Skrip yang Anda buat, teks yang Anda isi untuk dimasukkan, isi yang dikumpulkan, dan laporan eksekusi semuanya hanya disimpan di perangkat dan menjadi milik Anda. Aplikasi ini tidak memiliki kewajiban pencadangan: mengganti perangkat, menghapus data, atau mencopot Aplikasi akan menghilangkan seluruh skrip dan catatan (laporan eksekusi hanya disimpan untuk 100 eksekusi terbaru dan tangkapan layar hanya untuk 50 tangkapan terbaru; setelah melebihi batas, data terlama dibersihkan otomatis). Gunakan fungsi ekspor di dalam Aplikasi untuk menyimpannya sendiri bila perlu. Penanganan data (termasuk informasi apa pun yang dikirim untuk iklan dan analitik) diuraikan di Kebijakan Privasi pada halaman ini.</p>
 
-<h2>6. Kekayaan intelektual</h2>
+<h2>7. Kekayaan intelektual</h2>
 <p>Kekayaan intelektual atas program Aplikasi, desain antarmuka, dan materi terkait selain konten pengguna adalah milik pengembang atau pemilik hak masing-masing. Hak atas konten skrip yang Anda buat menggunakan Aplikasi ini adalah milik Anda atau pemilik hak aslinya.</p>
 
-<h2>7. Perubahan dan penghentian Ketentuan ini</h2>
+<h2>8. Perubahan dan penghentian Ketentuan ini</h2>
 <p>Kami dapat memperbarui Ketentuan ini karena perubahan fitur, perubahan model bisnis, atau tuntutan hukum; Ketentuan yang diperbarui berlaku begitu dipublikasikan di halaman ini, dan perubahan penting diberitahukan secara mencolok di dalam Aplikasi. Jika Anda tidak setuju dengan perubahan tersebut, hentikan penggunaan dan copot Aplikasi.
 Anda dapat berhenti menggunakan Aplikasi kapan pun; klausul tentang pembatasan penggunaan, penyangkalan, dan kekayaan intelektual tetap berlaku setelah penghentian Ketentuan ini.</p>
 
-<h2>8. Kontak</h2>
+<h2>9. Kontak</h2>
 <p>Jika ada pertanyaan tentang Ketentuan ini, kirim email ke pengembang di <a href="mailto:wallehu99@gmail.com">wallehu99@gmail.com</a> dan sertakan nomor versi aplikasi (lihat "Setelan → Versi").</p>
 
 </body>
