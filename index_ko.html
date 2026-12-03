@@ -105,7 +105,7 @@
 <p class="meta">시행일：2026 년 11 월｜적용 제품：Auto Touch</p>
 
 <p>본 앱은 사용자의 휴대폰에서 화면 자동화 스크립트를 실행하는 도구로, 「무료 + 광고 + 선택형 구독」 방식으로 운영됩니다. 따라서 광고를 불러오기 위해 통신하며,
-사용자가 동의하면 필요한 실행 통계와 크래시 정보를 전송합니다. Google Play 를 통해 배포되며, 개인정보 보호는 Google Play 정책과 EU 일반 데이터 보호 규정(GDPR)을 따릅니다.
+사용자가 동의하면 사용 통계를 전송합니다. 설치 출처 분류와 크래시 진단이라는 두 가지 기본 데이터는 본 앱 시작 시점부터 기본 정책으로 전송됩니다(범위는 「2」 2.4 참조). Google Play 를 통해 배포되며, 개인정보 보호는 Google Play 정책과 EU 일반 데이터 보호 규정(GDPR)을 따릅니다.
 먼저 요약으로 핵심을 안내한 뒤 항목별로 설명합니다.</p>
 
 <div class="summary">
@@ -114,7 +114,7 @@
     <li>사용자가 만든 스크립트(탭 위치, 좌표, 텍스트, 시간, 반복 횟수, 스크립트 이름)는 <strong>기기에만 저장</strong>되며, 업로드되지 않고 광고 타기팅의 근거로도 사용되지 않습니다.</li>
     <li>본 앱은 Google AdMob 광고로 무료 운영을 유지하며, 광고에는 기기·네트워크·광고 식별자(GAID) 등의 정보가 사용됩니다.</li>
     <li>본 앱은 선택형 자동 갱신 구독(프리미엄 버전)을 제공합니다. <strong>구독의 구매와 결제는 모두 Google Play 가 처리하며, 본 앱은 어떠한 결제 정보도 수집·접수·저장하지 않습니다</strong>. Google Play 결제가 반환한 구매 인증 정보(purchaseToken)와 주문 정보는 사용자의 기기에만 저장되어 구독 권한을 확인하는 데 사용되며, 개발자 서버로 업로드되지 않습니다(본 앱에는 구독 서버가 없음). 개인을 식별하는 데에도 사용하지 않습니다. 구독 취소, 환불 및 청구서도 Google Play 에서 처리합니다.</li>
-    <li>첫 실행 시 동의 또는 거부를 선택할 수 있습니다: 동의 = 개인화 광고 + 통계 활성화, 거부 = 비개인화 광고만 + 통계 미활성화. <strong>어느 것을 선택하든 본 앱의 기기 내 모든 기능은 그대로 사용할 수 있습니다.</strong></li>
+    <li>첫 실행 시 동의 또는 거부를 선택할 수 있습니다: 동의 = 개인화 광고 + 사용 통계 활성화, 거부 = 비개인화 광고만 + 사용 이벤트 미수집. <strong>어느 것을 선택하든 본 앱의 기기 내 모든 기능은 그대로 사용할 수 있습니다.</strong> 무료 운영 유지와 장애 조사에 필요한 두 가지 기본 데이터(설치 출처 분류, 크래시 진단)는 <strong>기본으로 수집</strong>됩니다. 내용에는 행동 값과 기기 정보만 포함되고 사용자의 스크립트 내용은 전혀 포함되지 않습니다(「2」 2.4 참조).</li>
     <li>연락처, SMS, 통화 기록, 사진, 정확한 위치를 수집하지 않으며, 다른 앱에서 입력한 비밀번호나 결제 정보를 읽지 않습니다.</li>
     <li>입력 동작에 입력할 텍스트, 수집 동작으로 읽은 화면 텍스트와 화면 캡처, 실행 보고서(각 단계의 시간·위치·내용 포함)도 <strong>기기에만 존재</strong>하며 <strong>단 한 바이트도 보고하지 않습니다</strong>. 표 내보내기와 기록 삭제는 모두 사용자가 직접 클릭해야 합니다.</li>
   </ul>
@@ -123,8 +123,9 @@
 <h2>1. 동의를 얻는 방식</h2>
 <p>첫 실행 시 본 앱은 온보딩 마지막 화면에 본 방침을 전시하고 기본적으로 체크된 확인 상자를 제공합니다. 동의는 기본 상태가 아니라 <strong>사용자가 직접 「시작하기」를 누르는 행위</strong>로 판단됩니다:</p>
 <ul>
-  <li><strong>체크한 채로 「시작하기」를 누름 = 동의</strong>: 개인화 광고와 통계 분석(Google Firebase 및 PostHog)을 활성화합니다;</li>
-  <li><strong>체크 해제 후 「시작하기」를 누름 = 거부</strong>: 분석을 활성화하지 않고 사용 및 크래시 데이터를 수집하지 않습니다. 무료 유지를 위해 광고는 계속 표시되지만, 비개인화 광고로 전환됩니다;</li>
+  <li><strong>체크한 채로 「시작하기」를 누름 = 동의</strong>: 개인화 광고와 사용 통계(Google Firebase Analytics 및 PostHog)를 활성화합니다;</li>
+  <li><strong>체크 해제 후 「시작하기」를 누름 = 거부</strong>: 사용 이벤트를 전혀 수집하지 않습니다. 무료 유지를 위해 광고는 계속 표시되지만, 비개인화 광고로 전환됩니다;</li>
+  <li>설치 출처 분류(Google Play Install Referrer)와 크래시 진단(Google Firebase Crashlytics)은 <strong>이 선택에 좌우되지 않습니다</strong>——본 앱 시작 시점부터 기본 정책으로 동작하며, 범위와 한도는 「2」 2.4 에 적혀 있습니다;</li>
   <li>동의·거부 모두 스크립트 녹화와 실행에 영향을 주지 않으며, 본 앱의 모든 기기 내 기능은 계속 사용할 수 있습니다.</li>
 </ul>
 <p class="note">「비개인화 광고」에 대하여: 광고를 요청하고 표시할 때 광고 SDK 는 기기·네트워크·광고 식별자 등의 정보를 Google 에 전송하여 광고 전달, 빈도 제어, 귀속 및 부정 행위 방지에 사용합니다.
@@ -156,13 +157,16 @@
 </ul>
 <p>동의 시 Google 이 위 정보를 개인화 타기팅에 사용할 수 있고, 거부 시 광고는 비개인화 방식으로 전달됩니다(「1」 참조). 광고 내용은 사용자의 스크립트 내용이나 좌표를 읽지 않습니다.</p>
 
-<h3>2.4 통계 및 크래시 조사에 사용하는 정보(동의 후에만 수집)</h3>
-<p>「1」에 따라 동의 선택을 한 후(EEA/영국 사용자는 UMP 에서 분석에 동의한 후)에만 본 앱은 분석(Google Firebase Analytics 및 PostHog)을 활성화하며 다음을 수집합니다:</p>
+<h3>2.4 통계, 설치 출처 분류, 크래시 조사에 사용하는 정보</h3>
+<p>이 절은 두 단계로 나뉩니다. <strong>사용 통계</strong>는 「1」에 따라 동의 선택을 한 후(EEA/영국 사용자는 UMP 에서 분석에 동의한 후)에만 수집합니다.
+<strong>설치 출처 분류와 크래시 진단</strong>은 무료 운영 유지와 장애 조사에 필요한 기본 데이터이므로, <strong>본 앱 시작 시점부터 기본 정책으로 수집되며 사용자의 동의를 전제로 하지 않습니다</strong>.
+둘 다 행동 값과 기기·앱 정보만 포함하고, 사용자의 스크립트 내용은 전혀 포함하지 않습니다.</p>
 <ul>
-  <li>사용 정보: 기능 탭 횟수, 페이지 조회, 기동 및 포어그라운드 유지 시간, 스크립트 실행 성공/실패 결과 코드 등의 이벤트; 이러한 사용 이벤트는 Google Firebase Analytics 와 PostHog 가 각각 하나씩 수신합니다;</li>
-  <li>진단 정보: 안정성 조사를 위한 크래시 스택과 발생 위치. 크래시는 Google Firebase Analytics 로만 보고되며, PostHog 는 크래시 자동 수집을 활성화하지 않았습니다.</li>
+  <li>사용 정보(동의 후 수집): 기능 탭 횟수, 페이지 조회, 기동 및 포어그라운드 유지 시간, 스크립트 실행 성공/실패 결과 코드 등의 이벤트; 이러한 사용 이벤트는 Google Firebase Analytics 와 PostHog 가 각각 하나씩 수신합니다;</li>
+  <li>설치 귀속 정보(기본 수집): 본 앱이 광고 설치인지 자연 설치인지로 사용자 기기에 도달했는지를 구분하는 데에만 씁니다. 앱은 Google Play Install Referrer API 로 Google Play 가 반환하는 설치 출처를 읽고, <strong>허용된 필드만으로 promoted / organic / unknown 세 가지로 분류</strong>해 분석 이벤트와 함께 전달합니다. 전달되는 것은 그 분류뿐이며, 원본 referrer 문자열과 광고 클릭 식별자(gclid / aclid)는 <strong>저장하지 않고, 업로드하지 않으며, 로그에도 남기지 않습니다</strong>. 출처를 읽을 수 없으면 unknown 으로 기록하고 자연 설치로 가장하지 않습니다;</li>
+  <li>진단 정보(기본 수집): 크래시 스택과 발생 위치, 치명적이지 않은 예외, 크래시 당시의 기기 및 앱 상태를 안정성 조사에 사용합니다. 크래시는 Google Firebase Analytics 와 Google Firebase Crashlytics 로 보고되며, <strong>PostHog 는 크래시 자동 수집을 활성화하지 않았고 크래시를 이를 통해 보고하지 않습니다</strong>.</li>
 </ul>
-<p>보고되는 사용 정보에는 「어떤 버튼을 눌렀는지, 이번 실행이 성공했는지」와 같은 행동 값만 포함됩니다. <strong>스크립트 이름, 입력할 텍스트, 수집한 화면 내용과 화면 캡처, 실행 보고서의 어떤 필드, 좌표도 포함되지 않습니다</strong>. 분석은 랜덤 생성된 익명 식별자를 사용하여 기기와 앱 버전을 구분하며(사용자 기기에 저장, 이벤트 간 중복 제거에 사용, IMEI / Android ID 아님), 본 앱에는 계정 체계가 없어 이에 어떠한 실제 신원도 연결하지 않습니다. 거부 시 Firebase 와 PostHog 모두 초기화되지 않으며, 위의 사용 및 크래시 데이터는 단 한 바이트도 기기를 벗어나지 않습니다.</p>
+<p>보고되는 사용 정보에는 「어떤 버튼을 눌렀는지, 이번 실행이 성공했는지」와 같은 행동 값만 포함됩니다. <strong>스크립트 이름, 입력할 텍스트, 수집한 화면 내용과 화면 캡처, 실행 보고서의 어떤 필드, 좌표도 포함되지 않습니다</strong>. 분석은 랜덤 생성된 익명 식별자를 사용하여 기기와 앱 버전을 구분하며(사용자 기기에 저장, 이벤트 간 중복 제거에 사용, IMEI / Android ID 아님), 본 앱에는 계정 체계가 없어 이에 어떠한 실제 신원도 연결하지 않습니다. 거부 시 Firebase Analytics 와 PostHog 의 업무 이벤트 채널은 초기화되지 않으며, 위의 사용 데이터는 단 한 바이트도 기기를 벗어나지 않습니다. 설치 출처 분류와 크래시 진단은 위 두 항목에 적힌 기본 정책대로 계속 동작하며, 열람 및 삭제 권리는 「6」의 방법으로 행사할 수 있습니다.</p>
 
 <h3>2.5 구독과 구매 정보</h3>
 <p>사용자가 직접 프리미엄 버전을 구독하겠다고 선택할 때만 Google Play Billing 이 구매를 처리합니다. 결제 수단과 신용카드 등 결제 정보는 Google Play 가 직접 처리하며, 본 앱은 접하지 않습니다.
@@ -186,6 +190,8 @@
   <li><strong>Google AdMob(Google Mobile Ads SDK)</strong>: 광고를 전달하며, 기기·네트워크 정보와 광고 식별자(GAID)를 처리하여 전달·중복 제거·귀속·부정 방지 등에 사용합니다. 동의 시 개인화, 거부 시 비개인화로 전달하며 광고 식별자는 시스템 설정에서 재설정 또는 끌 수 있습니다. 상세: <a href="https://policies.google.com/technologies/ads">policies.google.com/technologies/ads</a> 및 <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>;</li>
   <li><strong>Google Firebase Analytics</strong>: 동의 후에만 활성화되어 사용 및 크래시 이벤트와 일부 기기 정보를 수집하고, 기능 사용 통계와 안정성 조사에 사용합니다. 거부 시 초기화하지 않고 업로드하지 않습니다. 상세: <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a>;</li>
   <li><strong>PostHog(PostHog Android SDK)</strong>: 동의 후에만 활성화되는 제품 분석 백엔드로, 기능 사용 이벤트(실행, 페이지 조회, 버튼 탭, 스크립트 실행 결과 코드 등의 값), 앱 및 기기 기본 정보(OS, 기기 모델, 화면 파라미터, 언어 및 지역, 네트워크 유형), 앱 식별자와 버전, 그리고 랜덤 생성된 익명 식별자를 수집합니다. 스크립트 이름·좌표·입력 문자·수집 내용·스크린샷은 포함하지 않으며, 크래시는 이를 통해 보고되지 않습니다. 보고는 HTTPS 를 통해 <strong>PostHog 미국 클라우드(https://us.i.posthog.com)</strong> 로 전송되며, 해당 서버는 요청의 IP 주소를 임시로 사용하여 대략적인 지역(국가/도/시)을 도출한 직후 폐기하고 귀하의 IP 를 보관하지 않습니다(본 프로젝트는 PostHog 콘솔에서 「Discard client IP」를 활성화했습니다). 본 앱은 PostHog 의 세션 리플레이와 화면 녹화를 활성화하지 않습니다. 거부 시 초기화하지 않고 업로드하지 않습니다. 상세: <a href="https://posthog.com/privacy">posthog.com/privacy</a>;</li>
+  <li><strong>Google Play Install Referrer API</strong>: 본 앱 시작 시점부터 기본 정책으로 사용하며(동의와 무관), Google Play 에 이 설치의 프로모션 출처를 조회해 설치 경로를 promoted / organic / unknown 으로 분류하고 분석 데이터와 함께 Firebase Analytics 와 PostHog 에 전달합니다. <strong>원본 referrer 문자열과 광고 클릭 식별자(gclid / aclid)는 전달하지 않습니다.</strong> 상세: <a href="https://developer.android.com/google/play/installreferrer">Google Play Install Referrer 문서</a>;</li>
+  <li><strong>Google Firebase Crashlytics</strong>: 본 앱 시작 시점부터 기본 정책으로 수집되는 크래시 보고 구성 요소(동의와 무관)로, 크래시 스택, 치명적이지 않은 예외, 크래시 당시의 기기와 앱 상태를 수집하여 안정성 조사에 사용합니다. 화면 내용은 수집하지 않으며 사용자의 스크립트와 수집 결과도 읽지 않습니다. 상세: <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a>;</li>
   <li><strong>Google User Messaging Platform(UMP)</strong>: EEA/영국 사용자에게 준수 동의 화면을 표시하고, 사용자의 선택을 기록하여 AdMob 과 Firebase 가 읽을 수 있도록 전달합니다. 기기·앱 기본 정보와 대략적인 지역을 처리합니다. 상세: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>;</li>
   <li><strong>Google Play 서비스(Google Play Services)</strong>: 광고 식별자(GAID) 등 기반 플랫폼 기능을 제공하며, 본 앱은 이를 통해 광고 식별자를 읽습니다. 상세: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.</li>
   <li><strong>Google Play 결제(Google Play Billing)</strong>: 사용자가 프리미엄 버전을 구독하겠다고 선택할 때만 Google Play 에 구매를 요청하고 기기에서 구독 권한을 확인하는 데 사용합니다. 본 앱은 결제 정보에 접하지 않으며, 구매 인증 정보(purchaseToken)는 기기에서만 권한 판단에 사용되고 개발자 서버로 업로드되지 않습니다. 상세: <a href="https://support.google.com/googleplay/answer/7018481">Google Play 구독 도움말</a>.</li>
@@ -204,7 +210,7 @@
 <ul>
   <li>동의 선택: 첫 실행 온보딩 마지막 화면의 체크박스로. EEA/영국 사용자는 Google 동의 화면(UMP)에서 선택하고 언제든지 변경할 수 있습니다;</li>
   <li>개인화 광고 해제: 시스템 설정에서 기기의 광고 식별자(GAID)를 재설정 또는 끄기——광고는 계속 보이지만 더 이상 관심 기반 타기팅은 하지 않습니다;</li>
-  <li>통계 중지: 동의를 거부하거나, 앱 데이터를 지운 후 다시 「동의 안 함」을 선택하면 Firebase 및 PostHog 통계를 비활성화할 수 있습니다;</li>
+  <li>사용 통계 중지: 동의를 거부하거나, 앱 데이터를 지운 후 다시 「동의 안 함」을 선택하면 Firebase Analytics 와 PostHog 의 사용 이벤트를 비활성화할 수 있습니다. 설치 출처 분류와 크래시 진단은 기본 정책대로 계속 동작하며——전송을 완전히 멈추려면 시스템 「앱 관리」에서 본 앱의 통신을 금지하십시오;</li>
   <li>구독 관리: Google Play 구독 센터에서 구독을 조회·취소·변경할 수 있으며, 환불과 청구서도 Google Play 가 처리합니다;</li>
   <li>통신 차단: 시스템 「앱 관리」에서 본 앱의 통신을 금지하면 광고를 불러오지 못하고 실행 데이터를 전송하지 못하지만, 기기 내 스크립트와 실행은 영향받지 않습니다;</li>
   <li>기기 데이터 삭제: 앱에서 개별 스크립트를 삭제하고, 「실행 보고서」에서 개별 실행을 삭제하거나 전체 기록을 지우거나, 「설정 → 앱 → 저장공간 → 데이터 지우기」로 한 번에 모두 지울 수 있습니다. 앱 제거 시에도 삭제됩니다;</li>

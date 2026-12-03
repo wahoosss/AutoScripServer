@@ -103,7 +103,7 @@
 <p class="meta">生效日期：2026 年 11 月｜适用产品：Auto Touch</p>
 
 <p>本应用是一款在你手机本机运行界面自动化脚本的工具，采用「免费 + 广告 + 可选订阅」的方式运营，因此会联网加载广告，
-并在你同意后上报必要的运行统计与崩溃信息。它通过 Google Play 分发，隐私合规遵循 Google Play 政策与欧盟《通用数据保护条例》（GDPR）。
+并在你同意后上报必要的运行统计；另外，安装来源分类与崩溃诊断这两类基础数据自应用启动即按默认口径上报（范围见「二」2.4）。它通过 Google Play 分发，隐私合规遵循 Google Play 政策与欧盟《通用数据保护条例》（GDPR）。
 下面先给你一个速览，再逐项说明。</p>
 
 <div class="summary">
@@ -112,7 +112,7 @@
     <li>你编排的脚本（点击位置、坐标、文字、时长、循环次数、脚本名称）<strong>只保存在本机</strong>，不会上传，也不作为广告定向的依据。</li>
     <li>本应用靠 Google AdMob 投放广告维持免费运营，广告会用到设备、网络与广告标识（GAID）等信息。</li>
     <li>本应用提供可选的自动续订订阅（高级版）。<strong>订阅的购买与付款全部由 Google Play 处理，本应用不收集、不接收、也不存储你的任何付款信息</strong>；Google Play 结算返回的购买凭据（purchaseToken）与订单信息只保存在你的设备本机、用于校验订阅权益，不会上传到开发者服务器（本应用没有订阅服务端），也不用于识别你的个人身份。取消订阅、退款与发票同样在 Google Play 内办理。</li>
-    <li>首次启动你可以选择同意或拒绝：同意 = 个性化广告 + 启用统计；拒绝 = 只投非个性化广告、不启用统计。<strong>无论选哪个，本机功能都照常可用。</strong></li>
+    <li>首次启动你可以选择同意或拒绝：同意 = 个性化广告 + 启用使用统计；拒绝 = 只投非个性化广告、不采集使用事件。<strong>无论选哪个，本机功能都照常可用。</strong>另有两类维持免费运营与排查故障所必需的基础数据（安装来源分类、崩溃诊断）<strong>默认即采集</strong>，只含行为与设备信息、不含你的脚本内容，详见「二」2.4。</li>
     <li>我们不会收集你的通讯录、短信、通话记录、相册、精确地理位置，也不会读取你在其它应用里输入的密码或支付信息。</li>
     <li>输入动作待填的文字、采集动作读到的屏幕文字与截屏、执行报告（含每一步的时间、位置与内容）<strong>同样只存在本机</strong>，<strong>一个字节都不上报</strong>；导出表格与清空记录都需要你主动点击。</li>
   </ul>
@@ -121,8 +121,9 @@
 <h2>一、我们如何取得你的同意</h2>
 <p>首次启动时，本应用在引导页最后一屏展示本协议，并给出一个默认勾选的确认框。你的同意以你<strong>主动点击「开始使用」这一动作</strong>为准，而非默认状态：</p>
 <ul>
-  <li><strong>保持勾选并点击「开始使用」= 同意</strong>：启用个性化广告与统计分析（Google Firebase 与 PostHog）；</li>
-  <li><strong>取消勾选后点击「开始使用」= 拒绝</strong>：不启用统计、不采集你的使用与崩溃数据；为维持免费运营仍会展示广告，只是改为非个性化广告；</li>
+  <li><strong>保持勾选并点击「开始使用」= 同意</strong>：启用个性化广告与使用统计（Google Firebase Analytics 与 PostHog）；</li>
+  <li><strong>取消勾选后点击「开始使用」= 拒绝</strong>：不采集任何使用事件；为维持免费运营仍会展示广告，只是改为非个性化广告；</li>
+  <li>安装来源分类（Google Play Install Referrer）与崩溃诊断（Google Firebase Crashlytics）<strong>不取决于这一选择</strong>，自应用启动即按默认口径运行，范围与限制见「二」2.4；</li>
   <li>同意或拒绝都不影响你录制与执行脚本，本应用的全部本机功能照常可用。</li>
 </ul>
 <p class="note">关于「非个性化广告」：请求并展示一条广告时，广告 SDK 仍会向 Google 传输设备、网络与广告标识等信息，用于广告的投递、频控、归因与反作弊；
@@ -154,14 +155,17 @@
 </ul>
 <p>你同意时，Google 可用上述信息做个性化定向；你拒绝时，广告以非个性化方式投放（见「一」）。广告内容不读取你的脚本内容与坐标。</p>
 
-<h3>2.4 用于统计与崩溃排查的信息（仅在你同意后收集）</h3>
-<p>只有当你按「一」作出同意选择（EEA/英国用户为在 UMP 中同意统计）后，本应用才会启用统计分析，并收集：</p>
+<h3>2.4 用于统计、安装来源分类与崩溃排查的信息</h3>
+<p>这一节分两档：<strong>使用统计</strong>只有在你按「一」作出同意选择（EEA/英国用户为在 UMP 中同意统计）后才收集；
+<strong>安装来源分类与崩溃诊断</strong>属于维持免费运营与排查故障所必需的基础数据，<strong>自应用启动即按默认口径采集，不以你的同意为前提</strong>，
+两者都只包含行为取值与设备/应用信息，不含你的任何脚本内容。</p>
 <ul>
-  <li>使用信息：功能点击、页面浏览、启动与前台时长、脚本执行成功/失败的结果码等事件；这些使用事件由 Google Firebase Analytics 与 PostHog 两个分析后端各收一份；</li>
-  <li>诊断信息：崩溃堆栈与发生位置，用于稳定性排查；崩溃仅经 Google Firebase Analytics 上报，PostHog 未启用崩溃自动采集。</li>
+  <li>使用信息（同意后收集）：功能点击、页面浏览、启动与前台时长、脚本执行成功/失败的结果码等事件；这些使用事件由 Google Firebase Analytics 与 PostHog 两个分析后端各收一份；</li>
+  <li>安装归因信息（默认收集）：只用于判断本应用是经推广安装还是自然安装到达你设备的。本应用经 Google Play Install Referrer API 读取 Play 返回的安装来源，<strong>只把白名单字段分类为「推广 / 自然 / 未知」三种结论</strong>后随统计上报；原始 referrer 字符串与广告点击标识（gclid / aclid）<strong>不落盘、不上传、也不写日志</strong>，读不到来源时记为「未知」，不冒充自然安装；</li>
+  <li>诊断信息（默认收集）：崩溃堆栈与发生位置、非致命异常与崩溃时的设备与应用状态，用于稳定性排查；崩溃经 Google Firebase Analytics 与 Google Firebase Crashlytics 上报，<strong>PostHog 未启用崩溃自动采集、崩溃不经它上报</strong>。</li>
 </ul>
 <p>上报的使用信息只包含「哪个按钮被点了、这次执行成不成功」这一类行为取值，<strong>不包含你的脚本名称、待输入文字、采集到的屏幕内容与截屏、执行报告的任何一个字段，也不包含坐标</strong>。统计使用随机生成的匿名标识符区分设备与应用版本（存于本机、用于跨事件去重，不是 IMEI / Android ID），本应用没有账号体系、也不会将任何真实身份信息与之关联。
-你拒绝时，Firebase 与 PostHog 都不会被初始化，上述使用与崩溃数据一个字节都不会离开你的设备。</p>
+你拒绝时，Firebase Analytics 与 PostHog 的业务事件通道都不会被初始化，上述使用数据一个字节都不离开你的设备；安装来源分类与崩溃诊断仍按默认口径运行，其范围就是上面两条，你可通过「六」中的方式行使访问与删除权利。</p>
 
 <h3>2.5 订阅与购买信息</h3>
 <p>只有在你主动选择订阅高级版时，Google Play Billing 才会处理购买。付款方式、银行卡等支付信息由 Google Play 直接处理，本应用不接触。
@@ -185,6 +189,8 @@
   <li><strong>Google AdMob（Google Mobile Ads SDK）</strong>：投放广告，处理设备与网络信息、广告标识（GAID），用于投放、去重、归因与反作弊；同意时个性化投放、拒绝时以非个性化方式投放，你可在系统设置中重置或关闭广告标识。详见 <a href="https://policies.google.com/technologies/ads">policies.google.com/technologies/ads</a> 与 <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>；</li>
   <li><strong>Google Firebase Analytics</strong>：仅在你同意后启用，收集使用与崩溃事件及部分设备信息，用于功能可用性统计与稳定性排查；拒绝时不初始化、不上传。详见 <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a>；</li>
   <li><strong>PostHog（PostHog Android SDK）</strong>：仅在你同意后启用的产品分析后端，收集功能使用事件（启动、页面浏览、按钮点击、脚本执行结果码等取值）、应用与设备基本信息（操作系统、设备型号、屏幕参数、语言与地区、网络类型）、应用标识与版本，以及一个随机生成的匿名标识符；不含脚本名称、坐标、输入文字、采集结果与截屏，崩溃不经它上报。上报经 HTTPS 发往 <strong>PostHog 美国云（https://us.i.posthog.com）</strong>，其服务器会临时使用请求的 IP 地址派生粗略地区（国家/省份/城市），派生后即丢弃、不保留你的 IP（本项目已在 PostHog 后台开启「丢弃客户端 IP」）。本应用未启用 PostHog 的会话回放与录屏功能；拒绝时不初始化、不上传。详见 <a href="https://posthog.com/privacy">posthog.com/privacy</a>；</li>
+  <li><strong>Google Play Install Referrer API</strong>：自应用启动即按默认口径使用（不以同意为前提），向 Google Play 读取本次安装的推广来源，用于把安装渠道分类为「推广 / 自然 / 未知」三种统计结论并随统计上报给 Firebase Analytics 与 PostHog；<strong>不上报原始 referrer 字符串，也不上报广告点击标识（gclid / aclid）</strong>。详见 <a href="https://developer.android.com/google/play/installreferrer">Google Play Install Referrer 文档</a>；</li>
+  <li><strong>Google Firebase Crashlytics</strong>：自应用启动即按默认口径采集的崩溃报告组件（不以同意为前提），收集崩溃堆栈、非致命异常以及崩溃时的设备与应用状态等诊断信息，用于稳定性排查；不采集屏幕内容、不读取你的脚本与采集结果。详见 <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a>；</li>
   <li><strong>Google User Messaging Platform（UMP）</strong>：面向 EEA/英国用户展示合规同意界面，记录并传递你的同意选择供 AdMob 与 Firebase 读取；处理设备与应用基本信息、大致地区。详见 <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>；</li>
   <li><strong>Google Play 服务（Google Play Services）</strong>：提供广告标识（GAID）等基础平台能力，本应用经由它读取广告标识。详见 <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>。</li>
   <li><strong>Google Play 结算（Google Play Billing）</strong>：仅在你选择订阅高级版时用于向 Google Play 发起购买、并在本机校验订阅权益；本应用不接触你的付款信息，购买凭据（purchaseToken）只在设备本地用于判定权益，不上传开发者服务器。详见 <a href="https://support.google.com/googleplay/answer/7018481">Google Play 订阅帮助</a>。</li>
@@ -203,7 +209,7 @@
 <ul>
   <li>同意选择：在首启引导末页通过勾选框选择同意或拒绝；EEA/英国用户可在 Google 同意界面（UMP）中作出并随时更改；</li>
   <li>关闭个性化广告：在系统设置中重置或关闭设备广告标识（GAID）——你仍会看到广告，只是不再基于兴趣定向；</li>
-  <li>停止统计：拒绝同意，或清除应用数据后重新选择「不同意」，即可停用统计（Firebase 与 PostHog）；</li>
+  <li>停止使用统计：拒绝同意，或清除应用数据后重新选择「不同意」，即可停用使用事件（Firebase Analytics 与 PostHog）；安装来源分类与崩溃诊断按默认口径继续，如需彻底停止，可在系统「应用管理」里禁止本应用联网；</li>
   <li>管理订阅：在 Google Play 订阅中心查看、取消或更改订阅；退款与发票也由 Google Play 处理；</li>
   <li>禁止联网：在系统「应用管理」里禁止本应用联网，会导致广告无法加载、运行数据无法上报，但本机的脚本与执行不受影响；</li>
   <li>删除本机数据：在应用内删除单个脚本，在「执行报告」页删除单次运行或清空全部记录，或「设置 → 应用 → 存储 → 清除数据」一次性清空，卸载应用亦会删除；</li>
